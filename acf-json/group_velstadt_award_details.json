@@ -81,26 +81,6 @@
                 "id": ""
             },
             "return_format": "array"
-        },
-        {
-            "key": "field_velstadt_award_badge_asset",
-            "label": "Bundled badge fallback",
-            "name": "award_badge_asset",
-            "aria-label": "",
-            "type": "text",
-            "instructions": "Used only when Featured Image is empty.",
-            "required": false,
-            "conditional_logic": false,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "default_value": "",
-            "maxlength": "",
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
         }
     ],
     "location": [

@@ -49,8 +49,7 @@ if ( ! is_array( $reviews ) || ! $reviews ) {
 					$name     = isset( $review['name'] ) ? $review['name'] : '';
 					$position = isset( $review['position'] ) ? $review['position'] : '';
 					$logo     = isset( $review['logo'] ) ? $review['logo'] : '';
-					$asset    = isset( $review['logo_asset'] ) ? $review['logo_asset'] : '';
-					$logo_url = velstadt_header_image_url( $logo, $asset );
+					$logo_url = is_array( $logo ) && ! empty( $logo['url'] ) ? $logo['url'] : '';
 					?>
 					<div class="feedback__card swiper-slide">
 						<div class="feedback__card-top">

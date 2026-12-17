@@ -48,26 +48,6 @@
             "mime_types": ""
         },
         {
-            "key": "field_velstadt_platform_logo_asset",
-            "label": "Bundled logo fallback",
-            "name": "platform_logo_asset",
-            "aria-label": "",
-            "type": "text",
-            "instructions": "",
-            "required": false,
-            "conditional_logic": false,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "default_value": "",
-            "maxlength": "",
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
-        },
-        {
             "key": "field_velstadt_platform_rating",
             "label": "Rating",
             "name": "platform_rating",

@@ -46,8 +46,7 @@ if ( ! $platforms ) {
 			<?php
 			$context     = 'award_platform_' . $platform->term_id;
 			$logo        = get_field( 'platform_logo', $context );
-			$logo_asset  = get_field( 'platform_logo_asset', $context );
-			$logo_url    = velstadt_header_image_url( $logo, $logo_asset );
+			$logo_url    = is_array( $logo ) && ! empty( $logo['url'] ) ? $logo['url'] : '';
 			$rating      = get_field( 'platform_rating', $context );
 			$headline    = get_field( 'platform_headline', $context );
 			$description = get_field( 'platform_description', $context );

@@ -114,16 +114,21 @@ if ( 'all' !== $active_platform && ! isset( $used_platforms[ $active_platform ] 
 						$award      = $award_data['post'];
 						$platform   = $award_data['platform'];
 						$badge_url  = velstadt_get_award_badge_url( $award->ID );
+						$award_link = function_exists( 'get_field' ) ? get_field( 'award_external_link', $award->ID ) : array();
 						$platform_slug = $platform ? $platform->slug : 'uncategorized';
 						$is_visible = 'all' === $active_platform || $platform_slug === $active_platform;
 						?>
-						<div class="ranking__timeline-item" data-award-item data-platform="<?php echo esc_attr( $platform_slug ); ?>"<?php echo $is_visible ? '' : ' hidden'; ?>>
+						<?php if ( is_array( $award_link ) && ! empty( $award_link['url'] ) ) : ?>
+							<a href="<?php echo esc_url( $award_link['url'] ); ?>" class="ranking__timeline-item link--arrow arrow--center" data-award-item data-platform="<?php echo esc_attr( $platform_slug ); ?>"<?php echo $is_visible ? '' : ' hidden'; ?><?php if ( ! empty( $award_link['target'] ) ) : ?> target="<?php echo esc_attr( $award_link['target'] ); ?>" rel="noopener noreferrer"<?php endif; ?>>
+						<?php else : ?>
+							<div class="ranking__timeline-item link--arrow arrow--center" data-award-item data-platform="<?php echo esc_attr( $platform_slug ); ?>"<?php echo $is_visible ? '' : ' hidden'; ?>>
+						<?php endif; ?>
 							<?php if ( $badge_url ) : ?><img src="<?php echo esc_url( $badge_url ); ?>" alt="" class="ranking__timeline-logo"><?php endif; ?>
 							<div class="ranking__timeline-text">
 								<h3 class="h3 ranking__timeline-title"><?php echo esc_html( get_the_title( $award ) ); ?></h3>
 								<?php if ( $platform ) : ?><span class="ranking__timeline-name"><?php echo esc_html( $platform->name ); ?></span><?php endif; ?>
 							</div>
-						</div>
+						<?php echo is_array( $award_link ) && ! empty( $award_link['url'] ) ? '</a>' : '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<?php endforeach; ?>
 				</div>
 			</div>

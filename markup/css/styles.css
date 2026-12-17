@@ -7208,6 +7208,22 @@ main:has(+ .footer) > .section:last-child {
             align-items: center;
             justify-content: flex-start;
             gap: 16px;
+            transition: background-color .3s ease;
+            text-decoration: none;
+
+            &::after {
+                opacity: 0;
+            }
+
+            @media(hover: hover) {
+                &:hover {
+                    background-color: var(--gray-50);
+
+                    &::after {
+                        opacity: 1;
+                    }
+                }
+            }
 
             &:not(:last-child) {
                 border-bottom: 1px solid var(--gray-100);

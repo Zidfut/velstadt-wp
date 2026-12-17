@@ -48,19 +48,13 @@ function velstadt_register_awards_content_types() {
 add_action( 'init', 'velstadt_register_awards_content_types', 5 );
 
 /**
- * Return the award badge URL, preferring the featured image.
+ * Return the award badge URL from the Media Library featured image.
  *
  * @param int $award_id Award post ID.
  * @return string
  */
 function velstadt_get_award_badge_url( $award_id ) {
-	$image = get_the_post_thumbnail_url( $award_id, 'full' );
-	if ( $image ) {
-		return $image;
-	}
-
-	$asset = function_exists( 'get_field' ) ? get_field( 'award_badge_asset', $award_id ) : '';
-	return $asset ? get_template_directory_uri() . '/markup/images/' . ltrim( $asset, '/' ) : '';
+	return get_the_post_thumbnail_url( $award_id, 'full' ) ?: '';
 }
 
 /**
@@ -72,8 +66,8 @@ function velstadt_seed_awards() {
 	}
 
 	$platforms = array(
-		'clutch'       => array( 'name' => 'Clutch', 'featured' => 1, 'logo' => 'icons/clutch-logo.svg', 'rating' => '5.0/5', 'headline' => 'Trusted cybersecurity partner', 'description' => 'Recognized across security testing, dark web monitoring, and managed SIEM services.' ),
-		'g2'           => array( 'name' => 'G2', 'featured' => 1, 'logo' => 'icons/g2-logo.svg', 'rating' => '5.0/5', 'headline' => 'High Performer on G2', 'description' => 'Recognized across managed security, threat hunting, and managed SIEM services.' ),
+		'clutch'       => array( 'name' => 'Clutch', 'featured' => 1, 'rating' => '5.0/5', 'headline' => 'Trusted cybersecurity partner', 'description' => 'Recognized across security testing, dark web monitoring, and managed SIEM services.' ),
+		'g2'           => array( 'name' => 'G2', 'featured' => 1, 'rating' => '5.0/5', 'headline' => 'High Performer on G2', 'description' => 'Recognized across managed security, threat hunting, and managed SIEM services.' ),
 		'designrush'   => array( 'name' => 'DesignRush' ),
 		'techreviewer' => array( 'name' => 'Techreviewer' ),
 		'techbehemoths'=> array( 'name' => 'TechBehemoths' ),
@@ -93,21 +87,18 @@ function velstadt_seed_awards() {
 		$term_ids[ $slug ] = $term_id;
 		$context           = 'award_platform_' . $term_id;
 		update_field( 'field_velstadt_platform_featured', ! empty( $platform['featured'] ), $context );
-		if ( ! empty( $platform['logo'] ) ) {
-			update_field( 'field_velstadt_platform_logo_asset', $platform['logo'], $context );
-			update_field( 'field_velstadt_platform_rating', $platform['rating'], $context );
-			update_field( 'field_velstadt_platform_headline', $platform['headline'], $context );
-			update_field( 'field_velstadt_platform_description', $platform['description'], $context );
-		}
+		update_field( 'field_velstadt_platform_rating', $platform['rating'] ?? '', $context );
+		update_field( 'field_velstadt_platform_headline', $platform['headline'] ?? '', $context );
+		update_field( 'field_velstadt_platform_description', $platform['description'] ?? '', $context );
 	}
 
 	$awards = array(
-		array( 'title' => 'Top Cybersecurity Companies', 'platform' => 'designrush', 'year' => 2026, 'asset' => 'awards/designrush-top-cybersecurity-companies-2026-badge.svg' ),
-		array( 'title' => 'Top Software Testing Company', 'platform' => 'clutch', 'year' => 2026, 'asset' => 'awards/clutch-top-software-testing-company-2026-badge.svg' ),
-		array( 'title' => 'High Performer', 'platform' => 'g2', 'year' => 2026, 'asset' => 'awards/g2-high-performer-2026-badge.svg' ),
-		array( 'title' => 'High Performer Winter', 'platform' => 'g2', 'year' => 2026, 'asset' => 'awards/g2-high-performer-winter-2026-badge.svg' ),
-		array( 'title' => 'Top QA and Software Testing Companies', 'platform' => 'techreviewer', 'year' => 2026, 'asset' => 'awards/techreviewer-top-qa-and-software-testing-companies-2026-badge.svg' ),
-		array( 'title' => 'Top Dark Web Monitoring', 'platform' => 'clutch', 'year' => 2025, 'asset' => 'awards/clutch-top-dark-web-2025-badge.svg' ),
+		array( 'title' => 'Top Cybersecurity Companies', 'platform' => 'designrush', 'year' => 2026 ),
+		array( 'title' => 'Top Software Testing Company', 'platform' => 'clutch', 'year' => 2026 ),
+		array( 'title' => 'High Performer', 'platform' => 'g2', 'year' => 2026 ),
+		array( 'title' => 'High Performer Winter', 'platform' => 'g2', 'year' => 2026 ),
+		array( 'title' => 'Top QA and Software Testing Companies', 'platform' => 'techreviewer', 'year' => 2026 ),
+		array( 'title' => 'Top Dark Web Monitoring', 'platform' => 'clutch', 'year' => 2025 ),
 	);
 
 	foreach ( $awards as $award ) {
@@ -126,7 +117,6 @@ function velstadt_seed_awards() {
 		}
 		wp_set_object_terms( $post_id, array( $term_ids[ $award['platform'] ] ), 'award_platform' );
 		update_field( 'field_velstadt_award_year', $award['year'], $post_id );
-		update_field( 'field_velstadt_award_badge_asset', $award['asset'], $post_id );
 	}
 
 	update_option( 'velstadt_awards_seeded', 1, false );
@@ -205,7 +195,6 @@ function velstadt_seed_awards_page_settings() {
 			'stars'     => 5,
 			'label'     => 'Application security',
 			'quote'     => '“Their deep understanding of API security went beyond standard testing.”',
-			'logo_asset'=> 'icons/clutch-logo.svg',
 			'name'      => 'Andrii Danylik',
 			'position'  => 'CPO · Nova Poshta',
 		),
@@ -214,7 +203,6 @@ function velstadt_seed_awards_page_settings() {
 			'stars'     => 5,
 			'label'     => 'Compliance',
 			'quote'     => '“Velstadt’s expertise in compliance and cybersecurity set them apart.”',
-			'logo_asset'=> 'icons/clutch-logo.svg',
 			'name'      => 'Evgeniy Egorov',
 			'position'  => 'Product Owner · Sheriff',
 		),
@@ -223,7 +211,6 @@ function velstadt_seed_awards_page_settings() {
 			'stars'     => 5,
 			'label'     => 'Security consulting',
 			'quote'     => '“Their proven technical expertise, business-oriented approach and strong commitment to adapting solutions to each customer’s specific environment.”',
-			'logo_asset'=> 'icons/g2-logo.svg',
 			'name'      => 'Sergii K.',
 			'position'  => 'CEO · Information Technology and Services',
 		),
@@ -232,7 +219,6 @@ function velstadt_seed_awards_page_settings() {
 			'stars'     => 5,
 			'label'     => 'Application security',
 			'quote'     => '“Their deep understanding of API security went beyond standard testing.”',
-			'logo_asset'=> 'icons/clutch-logo.svg',
 			'name'      => 'Andrii Danylik',
 			'position'  => 'CPO · Nova Poshta',
 		),
@@ -241,7 +227,6 @@ function velstadt_seed_awards_page_settings() {
 			'stars'     => 5,
 			'label'     => 'Application security',
 			'quote'     => '“Their deep understanding of API security went beyond standard testing.”',
-			'logo_asset'=> 'icons/clutch-logo.svg',
 			'name'      => 'Andrii Danylik',
 			'position'  => 'CPO · Nova Poshta',
 		),
