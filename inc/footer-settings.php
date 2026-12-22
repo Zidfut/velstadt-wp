@@ -161,7 +161,7 @@ function velstadt_seed_footer_settings() {
 	update_field( 'field_velstadt_footer_contact_title', 'Contacts', 'option' );
 	update_field( 'field_velstadt_footer_contact_links', $defaults['contact_links'], 'option' );
 	update_field( 'field_velstadt_footer_socials', $defaults['socials'], 'option' );
-	update_field( 'field_velstadt_footer_copyright', '© {year} Velstadt LLC. All rights reserved.', 'option' );
+	update_field( 'field_velstadt_footer_copyright', '© {year} Velstadt. All rights reserved.', 'option' );
 	update_field( 'field_velstadt_footer_legal_links', $defaults['legal_links'], 'option' );
 	update_field( 'field_velstadt_footer_compliance_label', 'Compliance', 'option' );
 	update_field( 'field_velstadt_footer_compliance_items', $defaults['compliance_items'], 'option' );

@@ -215,6 +215,37 @@ function velstadt_disable_cf7_form_autop( $autop, $options ) {
 }
 add_filter( 'wpcf7_autop_or_not', 'velstadt_disable_cf7_form_autop', 10, 2 );
 
+/**
+ * Add a field that automated submissions may fill but visitors cannot see.
+ */
+function velstadt_add_cf7_honeypot( $markup ) {
+	return $markup . '<div hidden><input type="text" name="velstadt-contact-website" tabindex="-1" autocomplete="off"></div>';
+}
+add_filter( 'wpcf7_form_elements', 'velstadt_add_cf7_honeypot' );
+
+/**
+ * Flag submissions that contain a value in the honeypot.
+ */
+function velstadt_check_cf7_honeypot( $spam, $submission ) {
+	if ( $spam || ! isset( $_POST['velstadt-contact-website'] ) ) {
+		return $spam;
+	}
+
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- CF7 handles submission verification; the field is only checked for emptiness.
+	$value = $_POST['velstadt-contact-website'];
+	if ( is_string( $value ) && '' === trim( $value ) ) {
+		return false;
+	}
+
+	$submission->add_spam_log( array(
+		'agent'  => 'velstadt-honeypot',
+		'reason' => __( 'The honeypot field was filled.', 'velstadt' ),
+	) );
+
+	return true;
+}
+add_filter( 'wpcf7_spam', 'velstadt_check_cf7_honeypot', 10, 2 );
+
 /** Require a work email for the demo form, as shown in its error state. */
 function velstadt_validate_demo_work_email( $result, $tag ) {
 	if ( 'demo-email' !== $tag->name ) {

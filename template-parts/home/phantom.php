@@ -5,8 +5,7 @@
  * @package Velstadt
  */
 
-$has_scf     = function_exists( 'get_field' );
-$show        = $has_scf ? (bool) get_field( 'home_phantom_show' ) : true;
+$show        = velstadt_home_section_is_visible( 'phantom' );
 $subtitle    = velstadt_get_home_field( 'home_phantom_subtitle', 'Phantom by Velstadt' );
 $title       = velstadt_get_home_field( 'home_phantom_title', 'One view of external threats' );
 $description = velstadt_get_home_field( 'home_phantom_description', 'The platform collects, enriches, and prioritizes data so your team sees the risks that truly matter.' );

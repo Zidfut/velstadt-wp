@@ -37,16 +37,7 @@ foreach ( array( 'check', 'star', 'chevron', 'checkbox' ) as $icon ) {
 					<?php endforeach; ?></ul>
 				</div>
 			</div>
-			<div class="request-demo__proof">
-				<?php if ( $ratings ) : ?><ul class="request-demo__ratings">
-					<?php foreach ( $ratings as $rating ) : ?>
-						<li><div class="request-demo__rating-logo"><?php echo wp_get_attachment_image( (int) ( $rating['logo'] ?? 0 ), 'full', false, array( 'alt' => '' ) ); ?></div><div><span><?php echo esc_html( $rating['name'] ?? '' ); ?></span><span class="request-demo__rating-value"><?php echo esc_html( $rating['value'] ?? '' ); ?></span></div></li>
-					<?php endforeach; ?>
-				</ul><?php endif; ?>
-				<?php if ( $badges ) : ?><ul class="request-demo__badges">
-					<?php foreach ( $badges as $badge ) : ?><li><?php echo wp_get_attachment_image( (int) ( $badge['image'] ?? 0 ), 'full' ); ?></li><?php endforeach; ?>
-				</ul><?php endif; ?>
-			</div>
+			<?php get_template_part( 'template-parts/demo/proof', null, array( 'ratings' => $ratings, 'badges' => $badges ) ); ?>
 		</div>
 		<div class="request-demo__panel-wrap">
 			<section class="request-demo__panel" aria-labelledby="demo-form-title" data-demo-panel>

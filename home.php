@@ -140,7 +140,7 @@ get_header();
 						<a href="<?php echo esc_url( get_permalink( $featured_id ) ); ?>"><?php velstadt_blog_post_image( $featured_id, '', 'large', 'featured' ); ?></a>
 					</div>
 					<div class="blog__main-right">
-						<?php if ( $featured_category ) : ?><span class="blog__main-category"><?php echo esc_html( $featured_category->name ); ?></span><?php endif; ?>
+						<?php if ( $featured_category ) : ?><a href="<?php echo esc_url( get_category_link( $featured_category->term_id ) ); ?>" class="blog__main-category"><?php echo esc_html( $featured_category->name ); ?></a><?php endif; ?>
 						<h2 class="h2 blog__main-title"><a href="<?php echo esc_url( get_permalink( $featured_id ) ); ?>"><?php echo esc_html( get_the_title( $featured_id ) ); ?></a></h2>
 						<?php if ( $featured_excerpt ) : ?><p><?php echo esc_html( wp_strip_all_tags( $featured_excerpt ) ); ?></p><?php endif; ?>
 						<div class="blog__main-details">

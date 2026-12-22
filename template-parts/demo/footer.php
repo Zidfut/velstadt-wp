@@ -4,7 +4,7 @@ $copyright = str_replace( '{year}', wp_date( 'Y' ), (string) velstadt_get_footer
 $legal_links = (array) velstadt_get_footer_option( 'footer_legal_links' );
 $compliance_label = velstadt_get_footer_option( 'footer_compliance_label' );
 $compliance_items = (array) velstadt_get_footer_option( 'footer_compliance_items' );
-$icon_id = function_exists( 'get_field' ) ? (int) get_field( 'demo_compliance_icon' ) : 0;
+$icon_id = (int) ( $args['compliance_icon_id'] ?? ( function_exists( 'get_field' ) ? get_field( 'demo_compliance_icon' ) : 0 ) );
 ?>
 <footer class="request-demo__footer">
 	<div class="container request-demo__footer-container">

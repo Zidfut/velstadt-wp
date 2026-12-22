@@ -219,7 +219,7 @@ function velstadt_seed_header_settings() {
 
 	update_field( 'field_velstadt_header_navigation', velstadt_header_default_navigation(), 'option' );
 	update_field( 'field_velstadt_header_incident_link', velstadt_header_default_link( 'Active incident?' ), 'option' );
-	update_field( 'field_velstadt_header_sign_in_link', velstadt_header_default_link( 'Sign in' ), 'option' );
+	update_field( 'field_velstadt_header_sign_in_link', velstadt_header_default_link( 'Sign in', 'https://phantom.velstadt.com/' ), 'option' );
 	update_field( 'field_velstadt_header_demo_link', velstadt_header_default_link( 'Request a demo' ), 'option' );
 	update_option( 'velstadt_header_settings_seeded', 1, false );
 }

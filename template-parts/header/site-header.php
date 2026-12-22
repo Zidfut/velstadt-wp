@@ -7,7 +7,7 @@
 
 $navigation    = velstadt_get_header_option( 'header_navigation', function_exists( 'get_field' ) ? array() : velstadt_header_default_navigation() );
 $incident_link = velstadt_normalize_header_link( velstadt_get_header_option( 'header_incident_link', velstadt_header_default_link( 'Active incident?' ) ), __( 'Active incident?', 'velstadt' ) );
-$sign_in_link  = velstadt_normalize_header_link( velstadt_get_header_option( 'header_sign_in_link', velstadt_header_default_link( 'Sign in' ) ), __( 'Sign in', 'velstadt' ) );
+$sign_in_link  = velstadt_normalize_header_link( velstadt_get_header_option( 'header_sign_in_link', velstadt_header_default_link( 'Sign in', 'https://phantom.velstadt.com/' ) ), __( 'Sign in', 'velstadt' ) );
 $demo_link     = velstadt_normalize_header_link( velstadt_get_header_option( 'header_demo_link', velstadt_header_default_link( 'Request a demo' ) ), __( 'Request a demo', 'velstadt' ) );
 $header_logo   = velstadt_get_header_option( 'header_logo' );
 $logo_url      = velstadt_header_image_url( $header_logo );
@@ -157,9 +157,11 @@ $render_feature = static function ( $item ) {
 																	<?php
 																	$item_link   = velstadt_normalize_header_link( isset( $menu_link['link'] ) ? $menu_link['link'] : array() );
 																	$item_target = $item_link['target'] ? ' target="' . esc_attr( $item_link['target'] ) . '" rel="noopener noreferrer"' : '';
+																	$item_host   = wp_parse_url( $item_link['url'], PHP_URL_HOST );
+																	$show_arrow  = $item_host && 0 !== strcasecmp( $item_host, (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
 																	?>
 																	<li>
-																		<a href="<?php echo esc_url( $item_link['url'] ); ?>" class="dropdown__link link--arrow arrow--center"<?php echo $item_target; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+																		<a href="<?php echo esc_url( $item_link['url'] ); ?>" class="dropdown__link<?php echo $show_arrow ? ' link--arrow arrow--center' : ''; ?>"<?php echo $item_target; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 																			<span class="dropdown__link-title"><?php echo esc_html( $item_link['title'] ); ?></span>
 																			<?php if ( ! empty( $menu_link['description'] ) ) : ?>
 																				<span class="dropdown__link-description"><?php echo esc_html( $menu_link['description'] ); ?></span>

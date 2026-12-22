@@ -57,7 +57,7 @@ $featured_post = $posts ? array_shift( $posts ) : null;
 		<div class="container blog__container section__lines">
 			<div class="blog__main">
 				<article class="main__card">
-					<?php if ( $featured_category ) : ?><span class="main__card-badge"><?php echo esc_html( $featured_category->name ); ?></span><?php endif; ?>
+					<?php if ( $featured_category ) : ?><a href="<?php echo esc_url( get_category_link( $featured_category->term_id ) ); ?>" class="main__card-badge"><?php echo esc_html( $featured_category->name ); ?></a><?php endif; ?>
 					<?php if ( has_post_thumbnail( $featured_id ) ) : ?>
 						<?php echo get_the_post_thumbnail( $featured_id, 'large', array( 'class' => 'main__card-img', 'alt' => get_the_title( $featured_id ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<?php endif; ?>

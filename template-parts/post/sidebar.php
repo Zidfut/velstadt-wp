@@ -29,7 +29,7 @@ $form = $has_scf ? get_field( 'post_sidebar_form_shortcode', 'option' ) : '';
 	<?php if ( $categories ) : ?>
 		<div class="post__categories">
 			<h3 class="h3 post__sidebar-title"><?php esc_html_e( 'Categories', 'velstadt' ); ?></h3>
-			<ul><?php foreach ( $categories as $category ) : ?><li><span><?php echo esc_html( $category->name ); ?></span></li><?php endforeach; ?></ul>
+			<ul><?php foreach ( $categories as $category ) : ?><li><a href="<?php echo esc_url( get_category_link( $category->term_id ) ); ?>"><?php echo esc_html( $category->name ); ?></a></li><?php endforeach; ?></ul>
 		</div>
 	<?php endif; ?>
 	<?php if ( $share_show && $networks ) : ?>

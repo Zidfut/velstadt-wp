@@ -5,8 +5,7 @@
  * @package Velstadt
  */
 
-$has_scf       = function_exists( 'get_field' );
-$show_partners = $has_scf ? (bool) get_field( 'home_partners_show' ) : true;
+$show_partners = velstadt_home_section_is_visible( 'partners' );
 $intro         = velstadt_get_home_field( 'home_partners_text', 'Chosen by teams that take security seriously' );
 $stories_link  = velstadt_normalize_header_link( velstadt_get_home_field( 'home_partners_link', velstadt_header_default_link( 'Explore client stories' ) ), __( 'Explore client stories', 'velstadt' ) );
 $partners      = velstadt_get_home_field( 'home_partners_items', array() );

@@ -5,8 +5,7 @@
  * @package Velstadt
  */
 
-$has_scf     = function_exists( 'get_field' );
-$show        = $has_scf ? (bool) get_field( 'home_security_show' ) : true;
+$show        = velstadt_home_section_is_visible( 'security' );
 $subtitle    = velstadt_get_home_field( 'home_security_subtitle', 'A new security reality' );
 $title       = velstadt_get_home_field( 'home_security_title', 'Threats move faster.' );
 $highlight   = velstadt_get_home_field( 'home_security_title_highlight', 'Your intelligence should too' );

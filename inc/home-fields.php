@@ -6,6 +6,54 @@
  */
 
 /**
+ * Read the same visibility setting for a home section and its assets.
+ *
+ * @param string $section Section key used in the SCF field name.
+ * @return bool
+ */
+function velstadt_home_section_is_visible( $section ) {
+	return ! function_exists( 'get_field' ) || (bool) get_field( 'home_' . $section . '_show', get_queried_object_id() );
+}
+
+/**
+ * Resolve the homepage hero image used by the preload and the hero markup.
+ */
+function velstadt_home_hero_image_url() {
+	return velstadt_header_image_url( velstadt_get_home_field( 'home_hero_image' ), 'stories-book.png' );
+}
+
+/**
+ * Preload the font and image used by the homepage hero.
+ *
+ * @param array $resources Resources already queued for preload.
+ * @return array
+ */
+function velstadt_preload_home_hero( $resources ) {
+	if ( ! is_front_page() || ! velstadt_home_section_is_visible( 'hero' ) ) {
+		return $resources;
+	}
+
+	$resources[] = array(
+		'href'        => get_template_directory_uri() . '/markup/fonts/Onest/Onest-Medium.woff2',
+		'as'          => 'font',
+		'type'        => 'font/woff2',
+		'crossorigin' => 'anonymous',
+	);
+
+	$image_url = velstadt_home_hero_image_url();
+	if ( $image_url ) {
+		$resources[] = array(
+			'href'          => $image_url,
+			'as'            => 'image',
+			'fetchpriority' => 'high',
+		);
+	}
+
+	return $resources;
+}
+add_filter( 'wp_preload_resources', 'velstadt_preload_home_hero' );
+
+/**
  * Seed the Hero fields for the selected front page once.
  */
 function velstadt_seed_home_hero_fields() {

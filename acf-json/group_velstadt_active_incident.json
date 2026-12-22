@@ -1,0 +1,56 @@
+{
+    "key": "group_velstadt_active_incident",
+    "title": "Active Incident Page",
+    "fields": [
+        {
+            "key": "field_velstadt_incident_form_shortcode",
+            "label": "Incident response form shortcode",
+            "name": "incident_form_shortcode",
+            "type": "text",
+            "instructions": "Paste the Contact Form 7 shortcode for the incident response form."
+        },
+        {
+            "key": "field_velstadt_incident_email",
+            "label": "Urgent assistance email",
+            "name": "incident_email",
+            "type": "email"
+        },
+        {
+            "key": "field_velstadt_incident_phone",
+            "label": "Urgent assistance phone",
+            "name": "incident_phone",
+            "type": "text"
+        },
+        { "key": "field_velstadt_incident_logo_mark", "label": "Header logo mark", "name": "incident_logo_mark", "type": "image", "return_format": "id" },
+        { "key": "field_velstadt_incident_logo_wordmark", "label": "Header wordmark", "name": "incident_logo_wordmark", "type": "image", "return_format": "id" },
+        { "key": "field_velstadt_incident_clutch_logo", "label": "Clutch logo", "name": "incident_clutch_logo", "type": "image", "return_format": "id" },
+        { "key": "field_velstadt_incident_g2_logo", "label": "G2 logo", "name": "incident_g2_logo", "type": "image", "return_format": "id" },
+        {
+            "key": "field_velstadt_incident_award_badges",
+            "label": "Award badges",
+            "name": "incident_award_badges",
+            "type": "repeater",
+            "layout": "table",
+            "button_label": "Add badge",
+            "sub_fields": [
+                { "key": "field_velstadt_incident_award_badge", "label": "Badge", "name": "image", "type": "image", "return_format": "id", "parent_repeater": "field_velstadt_incident_award_badges" }
+            ]
+        },
+        { "key": "field_velstadt_incident_email_icon", "label": "Email icon", "name": "incident_email_icon", "type": "image", "return_format": "id" },
+        { "key": "field_velstadt_incident_phone_icon", "label": "Phone icon", "name": "incident_phone_icon", "type": "image", "return_format": "id" },
+        { "key": "field_velstadt_incident_chevron_icon", "label": "Dropdown icon", "name": "incident_chevron_icon", "type": "image", "return_format": "id" },
+        { "key": "field_velstadt_incident_notice_icon", "label": "Security notice icon", "name": "incident_notice_icon", "type": "image", "return_format": "id" },
+        { "key": "field_velstadt_incident_compliance_icon", "label": "Footer compliance icon", "name": "incident_compliance_icon", "type": "image", "return_format": "id" },
+        { "key": "field_velstadt_incident_star_icon", "label": "Rating star icon", "name": "incident_star_icon", "type": "image", "return_format": "id" }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "page-active-incident.php"
+            }
+        ]
+    ],
+    "active": true
+}

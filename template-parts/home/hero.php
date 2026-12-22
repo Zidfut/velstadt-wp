@@ -5,16 +5,14 @@
  * @package Velstadt
  */
 
-$has_scf     = function_exists( 'get_field' );
-$show_hero   = $has_scf ? (bool) get_field( 'home_hero_show' ) : true;
+$show_hero   = velstadt_home_section_is_visible( 'hero' );
 $subtitle    = velstadt_get_home_field( 'home_hero_subtitle', 'Threat intelligence built for action' );
 $title       = velstadt_get_home_field( 'home_hero_title', 'Threats become visible' );
 $highlight   = velstadt_get_home_field( 'home_hero_highlight', 'before the incident' );
 $description = velstadt_get_home_field( 'home_hero_description', 'The Velstadt platform and experts help uncover critical risks before they become incidents' );
 $expert_link = velstadt_normalize_header_link( velstadt_get_home_field( 'home_hero_expert_link', velstadt_header_default_link( 'Talk to an expert' ) ), __( 'Talk to an expert', 'velstadt' ) );
 $demo_link   = velstadt_normalize_header_link( velstadt_get_home_field( 'home_hero_demo_link', velstadt_header_default_link( 'Request a demo' ) ), __( 'Request a demo', 'velstadt' ) );
-$image       = velstadt_get_home_field( 'home_hero_image' );
-$image_url   = velstadt_header_image_url( $image, 'stories-book.png' );
+$image_url   = velstadt_home_hero_image_url();
 $image_alt   = velstadt_get_home_field( 'home_hero_image_alt', '' );
 
 if ( ! $show_hero ) {
@@ -49,7 +47,7 @@ $demo_target   = $demo_link['target'] ? ' target="' . esc_attr( $demo_link['targ
 		</div>
 
 		<?php if ( $image_url ) : ?>
-			<img src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo esc_attr( $image_alt ); ?>" class="hero__img">
+			<img src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo esc_attr( $image_alt ); ?>" class="hero__img" fetchpriority="high">
 		<?php endif; ?>
 	</div>
 </section>

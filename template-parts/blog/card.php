@@ -18,13 +18,14 @@ $author_name = velstadt_blog_author_name( $post_id );
 $read_time   = velstadt_blog_reading_time( $post_id );
 $excerpt     = get_the_excerpt( $post_id );
 $excerpt     = $excerpt ?: wp_trim_words( wp_strip_all_tags( get_post_field( 'post_content', $post_id ) ), 24 );
+$excerpt     = str_replace( '[post-views]', '', $excerpt );
 $permalink   = get_permalink( $post_id );
 ?>
 <article class="<?php echo esc_attr( $classes ); ?>">
 	<a href="<?php echo esc_url( $permalink ); ?>" class="blog__grid-card-img">
 		<?php velstadt_blog_post_image( $post_id ); ?>
 	</a>
-	<?php if ( $category ) : ?><span class="blog__grid-card-category"><?php echo esc_html( $category->name ); ?></span><?php endif; ?>
+	<?php if ( $category ) : ?><a href="<?php echo esc_url( get_category_link( $category->term_id ) ); ?>" class="blog__grid-card-category"><?php echo esc_html( $category->name ); ?></a><?php endif; ?>
 	<div class="blog__grid-card-content">
 		<h2 class="h3 blog__grid-card-title"><a href="<?php echo esc_url( $permalink ); ?>"><?php echo esc_html( get_the_title( $post_id ) ); ?></a></h2>
 		<?php if ( $excerpt ) : ?><p><?php echo esc_html( wp_strip_all_tags( $excerpt ) ); ?></p><?php endif; ?>

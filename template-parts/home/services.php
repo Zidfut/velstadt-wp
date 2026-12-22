@@ -37,7 +37,11 @@ if ( ! $show ) {
 						$bullets   = ! empty( $service['bullets'] ) && is_array( $service['bullets'] ) ? $service['bullets'] : array();
 						$link      = ! empty( $service['link'] ) ? velstadt_normalize_header_link( $service['link'], __( 'Learn more', 'velstadt' ) ) : null;
 						$target    = $link && $link['target'] ? ' target="' . esc_attr( $link['target'] ) . '" rel="noopener noreferrer"' : '';
-						$image_url = velstadt_header_image_url( isset( $service['image'] ) ? $service['image'] : null );
+						$image     = $service['image'] ?? null;
+						$image_url = velstadt_header_image_url( $image );
+						$image_id  = is_array( $image ) ? (int) ( $image['ID'] ?? 0 ) : (int) $image;
+						$webp_id   = $image_id ? (int) get_post_meta( $image_id, '_velstadt_webp_alternative', true ) : 0;
+						$webp_url  = $webp_id ? wp_get_attachment_image_url( $webp_id, 'full' ) : '';
 						?>
 						<div class="services__accardion-item<?php echo 0 === $index ? ' active' : ''; ?>">
 							<div class="services__accardion-header">
@@ -52,7 +56,14 @@ if ( ! $show ) {
 									<?php endif; ?>
 									<?php if ( $link ) : ?><a href="<?php echo esc_url( $link['url'] ); ?>" class="link link--arrow"<?php echo $target; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( $link['title'] ); ?></a><?php endif; ?>
 								</div>
-								<?php if ( $image_url ) : ?><img src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo esc_attr( isset( $service['title'] ) ? $service['title'] : '' ); ?>" class="services__accardion-img"><?php endif; ?>
+								<?php if ( $image_url ) : ?>
+									<?php if ( $webp_url ) : ?>
+										<picture>
+											<source srcset="<?php echo esc_url( $webp_url ); ?>" type="image/webp">
+									<?php endif; ?>
+									<img src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo esc_attr( $service['title'] ?? '' ); ?>" class="services__accardion-img" loading="lazy">
+									<?php if ( $webp_url ) : ?></picture><?php endif; ?>
+								<?php endif; ?>
 							</div>
 						</div>
 					<?php endforeach; ?>

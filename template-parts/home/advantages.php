@@ -5,8 +5,7 @@
  * @package Velstadt
  */
 
-$has_scf            = function_exists( 'get_field' );
-$show               = $has_scf ? (bool) get_field( 'home_advantages_show' ) : true;
+$show               = velstadt_home_section_is_visible( 'advantages' );
 $subtitle           = velstadt_get_home_field( 'home_advantages_subtitle', 'Velstadt in numbers' );
 $title              = velstadt_get_home_field( 'home_advantages_title', 'Security at scale. Proven in practice' );
 $description        = velstadt_get_home_field( 'home_advantages_description', 'A snapshot of the coverage, data volume, and intelligence behind our operations.' );
