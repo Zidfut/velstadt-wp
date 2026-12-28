@@ -58,10 +58,11 @@ to regenerate the stylesheets in `assets/css/`. Commit the generated files
 whenever they change. The build uses Node.js without npm dependencies.
 
 The module lists in `scripts/build-layout-css.mjs` control the cascade. WordPress
-loads `styles.css` globally, then `home.css` on the front page or
-`active-incident.css` on the Active Incident template. Write relative asset URLs
-from `assets/css/`, where the generated files are served. Run
-`npm run check:layout-css` to check the generated files.
+loads `styles.css` globally, plus `home.css` on the front page,
+`active-incident.css` on the Active Incident template, and `blog.css` on the posts
+page, archives, and search results. Write relative asset URLs from `assets/css/`,
+where the generated files are served. Run `npm run check:layout-css` to check the
+generated files.
 
 ### Available CLI commands
 

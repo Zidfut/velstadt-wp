@@ -184,6 +184,15 @@ function velstadt_scripts() {
 		);
 	}
 
+	if ( ( is_home() && ! is_front_page() ) || is_archive() || is_search() ) {
+		wp_enqueue_style(
+			'velstadt-blog',
+			get_template_directory_uri() . '/assets/css/blog.css',
+			array( 'velstadt-layout' ),
+			$asset_version( '/assets/css/blog.css' )
+		);
+	}
+
 	wp_enqueue_script(
 		'velstadt-swiper',
 		get_template_directory_uri() . '/assets/libs/swiper/swiper.min.js',
