@@ -33,7 +33,7 @@ function velstadt_setup() {
 
 	// Use the front-end design system inside the Gutenberg canvas.
 	add_theme_support( 'editor-styles' );
-	add_editor_style( 'markup/css/styles.css' );
+	add_editor_style( 'assets/css/styles.css' );
 	add_editor_style( 'css/editor.css' );
 
 	/*
@@ -155,29 +155,29 @@ function velstadt_scripts() {
 
 	wp_enqueue_style(
 		'velstadt-swiper',
-		get_template_directory_uri() . '/markup/libs/swiper/swiper.min.css',
+		get_template_directory_uri() . '/assets/libs/swiper/swiper.min.css',
 		array(),
-		$asset_version( '/markup/libs/swiper/swiper.min.css' )
+		$asset_version( '/assets/libs/swiper/swiper.min.css' )
 	);
 	wp_enqueue_style(
 		'velstadt-layout',
-		get_template_directory_uri() . '/markup/css/styles.css',
+		get_template_directory_uri() . '/assets/css/styles.css',
 		array( 'velstadt-style', 'velstadt-swiper' ),
-		$asset_version( '/markup/css/styles.css' )
+		$asset_version( '/assets/css/styles.css' )
 	);
 
 	wp_enqueue_script(
 		'velstadt-swiper',
-		get_template_directory_uri() . '/markup/libs/swiper/swiper.min.js',
+		get_template_directory_uri() . '/assets/libs/swiper/swiper.min.js',
 		array(),
-		$asset_version( '/markup/libs/swiper/swiper.min.js' ),
+		$asset_version( '/assets/libs/swiper/swiper.min.js' ),
 		true
 	);
 	wp_enqueue_script(
 		'velstadt-scripts',
-		get_template_directory_uri() . '/markup/js/scripts.js',
+		get_template_directory_uri() . '/assets/js/scripts.js',
 		array( 'velstadt-swiper' ),
-		$asset_version( '/markup/js/scripts.js' ),
+		$asset_version( '/assets/js/scripts.js' ),
 		true
 	);
 
@@ -186,13 +186,13 @@ function velstadt_scripts() {
 	}
 
 	if ( is_page_template( 'page-request-demo.php' ) ) {
-		wp_enqueue_script( 'velstadt-request-demo', get_template_directory_uri() . '/markup/js/request-demo.js', array( 'contact-form-7' ), $asset_version( '/markup/js/request-demo.js' ), true );
+		wp_enqueue_script( 'velstadt-request-demo', get_template_directory_uri() . '/assets/js/request-demo.js', array( 'contact-form-7' ), $asset_version( '/assets/js/request-demo.js' ), true );
 	}
 	if ( is_page_template( 'page-ransomware.php' ) ) {
-		wp_enqueue_script( 'velstadt-ransomware', get_template_directory_uri() . '/markup/js/ransomware.js', array(), $asset_version( '/markup/js/ransomware.js' ), true );
+		wp_enqueue_script( 'velstadt-ransomware', get_template_directory_uri() . '/assets/js/ransomware.js', array(), $asset_version( '/assets/js/ransomware.js' ), true );
 	}
 	if ( is_page_template( 'page-reports.php' ) ) {
-		wp_enqueue_script( 'velstadt-reports', get_template_directory_uri() . '/markup/js/reports.js', array(), $asset_version( '/markup/js/reports.js' ), true );
+		wp_enqueue_script( 'velstadt-reports', get_template_directory_uri() . '/assets/js/reports.js', array(), $asset_version( '/assets/js/reports.js' ), true );
 	}
 }
 add_action( 'wp_enqueue_scripts', 'velstadt_scripts' );

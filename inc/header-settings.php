@@ -280,5 +280,5 @@ function velstadt_header_image_url( $image, $asset = '' ) {
 		}
 	}
 
-	return $asset ? get_template_directory_uri() . '/markup/images/' . ltrim( $asset, '/' ) : '';
+	return $asset ? get_template_directory_uri() . '/assets/images/' . ltrim( $asset, '/' ) : '';
 }

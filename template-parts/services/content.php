@@ -8,7 +8,7 @@
  * @package Velstadt
  */
 
-$images_uri = get_template_directory_uri() . '/markup/images';
+$images_uri = get_template_directory_uri() . '/assets/images';
 $page_id    = get_queried_object_id();
 $has_scf    = function_exists( 'get_field' );
 

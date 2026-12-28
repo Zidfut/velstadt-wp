@@ -32,7 +32,7 @@ get_header();
 					<?php if ( $catalog['category'] ) : ?><input type="hidden" name="ransomware_category" value="<?php echo esc_attr( $catalog['category'] ); ?>"><?php endif; ?>
 					<label for="ransomware-search"><?php esc_html_e( 'Search', 'velstadt' ); ?></label>
 					<div class="ransomware__search-control">
-						<button type="submit" aria-label="<?php esc_attr_e( 'Search profiles', 'velstadt' ); ?>"><img src="<?php echo esc_url( get_template_directory_uri() . '/markup/images/ransomware/leading-icon.svg' ); ?>" width="16" height="16" alt=""></button>
+						<button type="submit" aria-label="<?php esc_attr_e( 'Search profiles', 'velstadt' ); ?>"><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/ransomware/leading-icon.svg' ); ?>" width="16" height="16" alt=""></button>
 						<input type="search" id="ransomware-search" name="ransomware_search" value="<?php echo esc_attr( $catalog['search'] ); ?>" placeholder="<?php echo esc_attr( get_field( 'ransomware_search_placeholder', $page_id ) ); ?>">
 					</div>
 				</form>

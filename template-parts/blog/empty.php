@@ -5,7 +5,7 @@ $reset_url = isset( $args['reset_url'] ) ? $args['reset_url'] : home_url( '/blog
 ?>
 <section class="blog__empty" aria-labelledby="blog-empty-title">
 	<div class="blog__empty-content">
-		<span class="blog__empty-icon"><img src="<?php echo esc_url( get_template_directory_uri() . '/markup/images/icons/blog-empty-search.svg' ); ?>" width="20" height="20" alt=""></span>
+		<span class="blog__empty-icon"><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/icons/blog-empty-search.svg' ); ?>" width="20" height="20" alt=""></span>
 		<div class="blog__empty-text">
 			<h1 id="blog-empty-title"><?php esc_html_e( 'No articles found', 'velstadt' ); ?></h1>
 			<p><?php

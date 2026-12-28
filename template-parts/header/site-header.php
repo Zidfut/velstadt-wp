@@ -98,7 +98,7 @@ $render_feature = static function ( $item ) {
 				} elseif ( has_custom_logo() ) {
 					echo wp_get_attachment_image( get_theme_mod( 'custom_logo' ), 'full', false, array( 'alt' => get_bloginfo( 'name' ) ) );
 				} else {
-					printf( '<img src="%1$s" alt="%2$s">', esc_url( get_template_directory_uri() . '/markup/images/logo.svg' ), esc_attr( get_bloginfo( 'name' ) ) );
+					printf( '<img src="%1$s" alt="%2$s">', esc_url( get_template_directory_uri() . '/assets/images/logo.svg' ), esc_attr( get_bloginfo( 'name' ) ) );
 				}
 				?>
 			</a>

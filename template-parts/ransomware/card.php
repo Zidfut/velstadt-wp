@@ -4,7 +4,7 @@ $profile_id = (int) $args['post_id'];
 $status = get_field( 'ransomware_decryptor_status', $profile_id );
 $statuses = array( 'available' => __( 'Decryptor available', 'velstadt' ), 'unavailable' => __( 'No public decryptor', 'velstadt' ), 'not_reviewed' => __( 'Status not reviewed', 'velstadt' ) );
 $status = isset( $statuses[ $status ] ) ? $status : 'not_reviewed';
-$icons_url = get_template_directory_uri() . '/markup/images/ransomware/';
+$icons_url = get_template_directory_uri() . '/assets/images/ransomware/';
 $tags = get_field( 'ransomware_tags', $profile_id ) ?: array();
 ?>
 <article class="ransomware__card" data-profile-id="<?php echo esc_attr( $profile_id ); ?>">

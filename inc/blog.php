@@ -213,7 +213,7 @@ function velstadt_blog_post_image( $post_id, $class = '', $size = 'large', $cont
 	$fallback  = $fallbacks[ absint( $post_id ) % count( $fallbacks ) ];
 	printf(
 		'<img src="%1$s" alt="%2$s" class="%3$s">',
-		esc_url( get_template_directory_uri() . '/markup/images/' . $fallback ),
+		esc_url( get_template_directory_uri() . '/assets/images/' . $fallback ),
 		esc_attr( get_the_title( $post_id ) ),
 		esc_attr( $class )
 	);

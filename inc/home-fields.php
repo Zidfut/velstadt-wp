@@ -34,7 +34,7 @@ function velstadt_preload_home_hero( $resources ) {
 	}
 
 	$resources[] = array(
-		'href'        => get_template_directory_uri() . '/markup/fonts/Onest/Onest-Medium.woff2',
+		'href'        => get_template_directory_uri() . '/assets/fonts/Onest/Onest-Medium.woff2',
 		'as'          => 'font',
 		'type'        => 'font/woff2',
 		'crossorigin' => 'anonymous',
@@ -105,7 +105,7 @@ function velstadt_home_default_partners() {
 /**
  * Import a bundled SVG into the WordPress Media Library once.
  *
- * @param string $asset         Relative asset path inside markup/images.
+ * @param string $asset         Relative asset path inside assets/images.
  * @param string $name          Attachment title and alt text.
  * @param int    $front_page_id Front page ID used as the attachment parent.
  * @param string $source_meta   Meta key used to identify the imported source.
@@ -127,7 +127,7 @@ function velstadt_import_home_media_asset( $asset, $name, $front_page_id, $sourc
 		return (int) $existing[0];
 	}
 
-	$source = get_template_directory() . '/markup/images/' . ltrim( $asset, '/' );
+	$source = get_template_directory() . '/assets/images/' . ltrim( $asset, '/' );
 	if ( ! is_readable( $source ) ) {
 		return 0;
 	}

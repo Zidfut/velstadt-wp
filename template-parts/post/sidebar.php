@@ -37,7 +37,7 @@ $form = $has_scf ? get_field( 'post_sidebar_form_shortcode', 'option' ) : '';
 			<h3 class="h3 post__sidebar-title"><?php echo esc_html( $share_title ); ?></h3>
 			<ul class="share__socials">
 				<?php foreach ( $networks as $network ) : if ( ! isset( $share_urls[ $network ] ) ) { continue; } ?>
-					<li><a href="<?php echo esc_url( $share_urls[ $network ] ); ?>" aria-label="<?php echo esc_attr( $share_labels[ $network ] ); ?>" <?php if ( 'copy' === $network ) : ?>data-copy-post-link data-copied-label="<?php esc_attr_e( 'Link copied', 'velstadt' ); ?>"<?php else : ?>target="_blank" rel="noopener noreferrer"<?php endif; ?>><img src="<?php echo esc_url( get_template_directory_uri() . '/markup/images/icons/' . $share_icons[ $network ] ); ?>" alt=""></a></li>
+					<li><a href="<?php echo esc_url( $share_urls[ $network ] ); ?>" aria-label="<?php echo esc_attr( $share_labels[ $network ] ); ?>" <?php if ( 'copy' === $network ) : ?>data-copy-post-link data-copied-label="<?php esc_attr_e( 'Link copied', 'velstadt' ); ?>"<?php else : ?>target="_blank" rel="noopener noreferrer"<?php endif; ?>><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/icons/' . $share_icons[ $network ] ); ?>" alt=""></a></li>
 				<?php endforeach; ?>
 			</ul>
 			<span class="screen-reader-text" data-copy-status role="status"></span>
