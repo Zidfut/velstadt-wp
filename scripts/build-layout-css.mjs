@@ -15,8 +15,6 @@ const sharedModules = [
 	'components/section.css',
 	'components/header.css',
 	'components/footer.css',
-	'sections/hero.css',
-	'sections/partners.css',
 	'sections/cta.css',
 	'sections/subscribe.css',
 	'components/author-initials.css',
@@ -25,12 +23,8 @@ const sharedModules = [
 	'sections/resources.css',
 	'sections/customer.css',
 	'sections/expertise.css',
-	'sections/awards.css',
-	'sections/advantages.css',
 	'sections/about.css',
 	'sections/services.css',
-	'sections/phantom.css',
-	'sections/security.css',
 	'sections/services-hero.css',
 	'sections/challenge.css',
 	'sections/testing.css',
@@ -79,6 +73,14 @@ const sharedModules = [
 
 const bundles = {
 	'styles.css': sharedModules,
+	'home.css': [
+		'sections/hero.css',
+		'sections/partners.css',
+		'sections/awards.css',
+		'sections/advantages.css',
+		'sections/phantom.css',
+		'sections/security.css',
+	],
 	'active-incident.css': ['pages/active-incident.css'],
 };
 
