@@ -31,7 +31,6 @@ const sharedModules = [
 	'sections/media.css',
 	'sections/timeline.css',
 	'sections/faq.css',
-	'pages/ransomware-catalog.css',
 	'pages/content.css',
 	'sections/awards-cards.css',
 	'sections/feedback.css',
@@ -39,7 +38,6 @@ const sharedModules = [
 	'components/breadcrumbs.css',
 	'components/reading-toc.css',
 	'pages/post.css',
-	'pages/ransomware-profile.css',
 	'components/heading-eyebrow.css',
 	'blocks/layout.css',
 	'blocks/code.css',
@@ -83,6 +81,8 @@ const bundles = {
 	'blog.css': ['pages/blog.css'],
 	'reports.css': ['pages/reports.css'],
 	'report.css': ['pages/report.css'],
+	'ransomware.css': ['pages/ransomware-catalog.css'],
+	'ransomware-profile.css': ['pages/ransomware-profile.css'],
 };
 
 for (const [filename, modules] of Object.entries(bundles)) {

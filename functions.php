@@ -209,6 +209,22 @@ function velstadt_scripts() {
 		);
 	}
 
+	if ( is_page_template( 'page-ransomware.php' ) ) {
+		wp_enqueue_style(
+			'velstadt-ransomware',
+			get_template_directory_uri() . '/assets/css/ransomware.css',
+			array( 'velstadt-layout' ),
+			$asset_version( '/assets/css/ransomware.css' )
+		);
+	} elseif ( is_singular( 'velstadt_ransomware' ) ) {
+		wp_enqueue_style(
+			'velstadt-ransomware-profile',
+			get_template_directory_uri() . '/assets/css/ransomware-profile.css',
+			array( 'velstadt-layout' ),
+			$asset_version( '/assets/css/ransomware-profile.css' )
+		);
+	}
+
 	wp_enqueue_script(
 		'velstadt-swiper',
 		get_template_directory_uri() . '/assets/libs/swiper/swiper.min.js',
