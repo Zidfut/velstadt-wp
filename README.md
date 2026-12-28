@@ -59,7 +59,8 @@ whenever they change. The build uses Node.js without npm dependencies.
 
 The module lists in `scripts/build-layout-css.mjs` control the cascade. WordPress
 loads `styles.css` globally, plus `home.css` on the front page,
-`active-incident.css` on the Active Incident template, `blog.css` on the posts
+`contact.css` on Request a Demo and Active Incident, `active-incident.css` after
+the contact styles on Active Incident, and `blog.css` on the posts
 page, archives, and search results, `reports.css` on the Reports catalog,
 `report.css` on individual reports, `ransomware.css` on the Ransomware Encyclopedia,
 and `ransomware-profile.css` on individual profiles. Single entries also load

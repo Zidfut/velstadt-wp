@@ -175,11 +175,20 @@ function velstadt_scripts() {
 		);
 	}
 
+	if ( is_page_template( array( 'page-request-demo.php', 'page-active-incident.php' ) ) ) {
+		wp_enqueue_style(
+			'velstadt-contact',
+			get_template_directory_uri() . '/assets/css/contact.css',
+			array( 'velstadt-layout' ),
+			$asset_version( '/assets/css/contact.css' )
+		);
+	}
+
 	if ( is_page_template( 'page-active-incident.php' ) ) {
 		wp_enqueue_style(
 			'velstadt-active-incident',
 			get_template_directory_uri() . '/assets/css/active-incident.css',
-			array( 'velstadt-layout' ),
+			array( 'velstadt-contact' ),
 			$asset_version( '/assets/css/active-incident.css' )
 		);
 	}
