@@ -193,6 +193,15 @@ function velstadt_scripts() {
 		);
 	}
 
+	if ( is_single() ) {
+		wp_enqueue_style(
+			'velstadt-article',
+			get_template_directory_uri() . '/assets/css/article.css',
+			array( 'velstadt-layout' ),
+			$asset_version( '/assets/css/article.css' )
+		);
+	}
+
 	if ( is_page_template( 'page-reports.php' ) ) {
 		wp_enqueue_style(
 			'velstadt-reports',
@@ -204,7 +213,7 @@ function velstadt_scripts() {
 		wp_enqueue_style(
 			'velstadt-report',
 			get_template_directory_uri() . '/assets/css/report.css',
-			array( 'velstadt-layout' ),
+			array( 'velstadt-article' ),
 			$asset_version( '/assets/css/report.css' )
 		);
 	}
@@ -220,7 +229,7 @@ function velstadt_scripts() {
 		wp_enqueue_style(
 			'velstadt-ransomware-profile',
 			get_template_directory_uri() . '/assets/css/ransomware-profile.css',
-			array( 'velstadt-layout' ),
+			array( 'velstadt-article' ),
 			$asset_version( '/assets/css/ransomware-profile.css' )
 		);
 	}

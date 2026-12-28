@@ -62,9 +62,12 @@ loads `styles.css` globally, plus `home.css` on the front page,
 `active-incident.css` on the Active Incident template, `blog.css` on the posts
 page, archives, and search results, `reports.css` on the Reports catalog,
 `report.css` on individual reports, `ransomware.css` on the Ransomware Encyclopedia,
-and `ransomware-profile.css` on individual profiles. Write relative asset URLs from `assets/css/`,
-where the generated files are served. Run `npm run check:layout-css` to check the
-generated files.
+and `ransomware-profile.css` on individual profiles. Single entries also load
+`article.css` before any report- or profile-specific styles. Gutenberg block
+styles remain in `styles.css`, which the editor also loads.
+
+Write relative asset URLs from `assets/css/`, where the generated files are served.
+Run `npm run check:layout-css` to check the generated files.
 
 ### Available CLI commands
 

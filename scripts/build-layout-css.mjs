@@ -37,7 +37,6 @@ const sharedModules = [
 	'sections/ranking.css',
 	'components/breadcrumbs.css',
 	'components/reading-toc.css',
-	'pages/post.css',
 	'components/heading-eyebrow.css',
 	'blocks/layout.css',
 	'blocks/code.css',
@@ -57,9 +56,7 @@ const sharedModules = [
 	'blocks/sources.css',
 	'blocks/related-reading.css',
 	'blocks/download.css',
-	'components/author.css',
 	'blocks/share.css',
-	'sections/related-posts.css',
 	'pages/contact.css',
 	'components/report-cards.css',
 	'components/report-card-overrides.css',
@@ -83,6 +80,11 @@ const bundles = {
 	'report.css': ['pages/report.css'],
 	'ransomware.css': ['pages/ransomware-catalog.css'],
 	'ransomware-profile.css': ['pages/ransomware-profile.css'],
+	'article.css': [
+		'pages/post.css',
+		'components/author.css',
+		'sections/related-posts.css',
+	],
 };
 
 for (const [filename, modules] of Object.entries(bundles)) {
