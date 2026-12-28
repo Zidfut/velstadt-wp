@@ -68,7 +68,8 @@ and `ransomware-profile.css` on individual profiles. Single entries also load
 Awards & Recognition templates load `services.css` and `awards.css`, respectively.
 The Content Page template, individual reports, and Ransomware profiles share
 `content.css`.
-Gutenberg block styles remain in `styles.css`, which the editor also loads.
+Templates that render post or page content enqueue `blocks.css` before the header.
+The block editor loads `styles.css` and `blocks.css` before its editor-specific styles.
 
 Write relative asset URLs from `assets/css/`, where the generated files are served.
 Run `npm run check:layout-css` to check the generated files.

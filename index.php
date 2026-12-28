@@ -12,6 +12,7 @@
  * @package Velstadt
  */
 
+wp_enqueue_style( 'velstadt-blocks' );
 get_header();
 ?>
 

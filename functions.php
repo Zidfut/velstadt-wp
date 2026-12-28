@@ -34,6 +34,7 @@ function velstadt_setup() {
 	// Use the front-end design system inside the Gutenberg canvas.
 	add_theme_support( 'editor-styles' );
 	add_editor_style( 'assets/css/styles.css' );
+	add_editor_style( 'assets/css/blocks.css' );
 	add_editor_style( 'css/editor.css' );
 
 	/*
@@ -164,6 +165,12 @@ function velstadt_scripts() {
 		get_template_directory_uri() . '/assets/css/styles.css',
 		array( 'velstadt-style', 'velstadt-swiper' ),
 		$asset_version( '/assets/css/styles.css' )
+	);
+	wp_register_style(
+		'velstadt-blocks',
+		get_template_directory_uri() . '/assets/css/blocks.css',
+		array( 'velstadt-layout' ),
+		$asset_version( '/assets/css/blocks.css' )
 	);
 
 	if ( is_front_page() ) {
