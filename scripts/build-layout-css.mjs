@@ -1,10 +1,11 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const sourceDir = new URL('../assets/css/modules/', import.meta.url);
-const output = new URL('../assets/css/styles.css', import.meta.url);
+const outputDir = new URL('../assets/css/', import.meta.url);
+const check = process.argv.includes('--check');
 
 // This order preserves the cascade of the original stylesheet.
-const modules = [
+const sharedModules = [
 	'base/tokens.css',
 	'base/fonts.css',
 	'base/animations.css',
@@ -69,7 +70,6 @@ const modules = [
 	'blocks/share.css',
 	'sections/related-posts.css',
 	'pages/contact.css',
-	'pages/active-incident.css',
 	'pages/reports.css',
 	'pages/report.css',
 	'components/report-card-overrides.css',
@@ -77,17 +77,25 @@ const modules = [
 	'sections/ranking-visibility.css',
 ];
 
-const stylesheet = Buffer.concat(
-	modules.map((filename) => readFileSync(new URL(filename, sourceDir)))
-);
-const current = existsSync(output) ? readFileSync(output) : undefined;
+const bundles = {
+	'styles.css': sharedModules,
+	'active-incident.css': ['pages/active-incident.css'],
+};
 
-if (current?.equals(stylesheet)) {
-	console.log('assets/css/styles.css is up to date.');
-} else if (process.argv.includes('--check')) {
-	console.error('assets/css/styles.css is out of date. Run npm run build:layout-css.');
-	process.exitCode = 1;
-} else {
-	writeFileSync(output, stylesheet);
-	console.log('Built assets/css/styles.css.');
+for (const [filename, modules] of Object.entries(bundles)) {
+	const output = new URL(filename, outputDir);
+	const stylesheet = Buffer.concat(
+		modules.map((module) => readFileSync(new URL(module, sourceDir)))
+	);
+	const current = existsSync(output) ? readFileSync(output) : undefined;
+
+	if (current?.equals(stylesheet)) {
+		console.log(`assets/css/${filename} is up to date.`);
+	} else if (check) {
+		console.error(`assets/css/${filename} is out of date. Run npm run build:layout-css.`);
+		process.exitCode = 1;
+	} else {
+		writeFileSync(output, stylesheet);
+		console.log(`Built assets/css/${filename}.`);
+	}
 }

@@ -54,12 +54,13 @@ $ npm install
 ### Velstadt layout styles
 
 Edit the CSS files in `assets/css/modules/` and run `npm run build:layout-css`
-to regenerate `assets/css/styles.css`. Commit the generated stylesheet whenever
-it changes. The build uses Node.js without npm dependencies.
+to regenerate the stylesheets in `assets/css/`. Commit the generated files
+whenever they change. The build uses Node.js without npm dependencies.
 
-The module list in `scripts/build-layout-css.mjs` controls the cascade. Write
-relative asset URLs from `assets/css/`, where the generated stylesheet is served.
-Run `npm run check:layout-css` to verify that the saved stylesheet matches the modules.
+The module lists in `scripts/build-layout-css.mjs` control the cascade. WordPress
+loads `styles.css` globally and `active-incident.css` after it on the Active Incident
+template. Write relative asset URLs from `assets/css/`, where the generated files
+are served. Run `npm run check:layout-css` to check the generated files.
 
 ### Available CLI commands
 
