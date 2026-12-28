@@ -172,12 +172,18 @@ function velstadt_scripts() {
 		array( 'velstadt-layout' ),
 		$asset_version( '/assets/css/blocks.css' )
 	);
+	wp_register_style(
+		'velstadt-home-services',
+		get_template_directory_uri() . '/assets/css/home-services.css',
+		array( 'velstadt-layout' ),
+		$asset_version( '/assets/css/home-services.css' )
+	);
 
 	if ( is_front_page() ) {
 		wp_enqueue_style(
 			'velstadt-home',
 			get_template_directory_uri() . '/assets/css/home.css',
-			array( 'velstadt-layout' ),
+			array( 'velstadt-home-services' ),
 			$asset_version( '/assets/css/home.css' )
 		);
 	}
@@ -271,7 +277,7 @@ function velstadt_scripts() {
 			wp_enqueue_style(
 				'velstadt-services',
 				get_template_directory_uri() . '/assets/css/services.css',
-				array( 'velstadt-layout' ),
+				array( 'velstadt-home-services' ),
 				$asset_version( '/assets/css/services.css' )
 			);
 		} elseif ( 'page-awards-and-recognition.php' === $page_template || ( ! $page_template && is_page( 'awards-and-recognition' ) ) ) {

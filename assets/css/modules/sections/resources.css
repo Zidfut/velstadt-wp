@@ -1,7 +1,5 @@
 
 .resources {
-    border-bottom: 1px solid var(--gray-100);
-
     .resources__container {
         display: flex;
         align-items: stretch;

@@ -66,6 +66,7 @@ page, archives, and search results, `reports.css` on the Reports catalog,
 and `ransomware-profile.css` on individual profiles. Single entries also load
 `article.css` before any report- or profile-specific styles. The Services and
 Awards & Recognition templates load `services.css` and `awards.css`, respectively.
+The front page and Services share `home-services.css` for sections used by both.
 The Content Page template, individual reports, and Ransomware profiles share
 `content.css`.
 Templates that render post or page content enqueue `blocks.css` before the header.
