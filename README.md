@@ -59,8 +59,9 @@ whenever they change. The build uses Node.js without npm dependencies.
 
 The module lists in `scripts/build-layout-css.mjs` control the cascade. WordPress
 loads `styles.css` globally, plus `home.css` on the front page,
-`active-incident.css` on the Active Incident template, and `blog.css` on the posts
-page, archives, and search results. Write relative asset URLs from `assets/css/`,
+`active-incident.css` on the Active Incident template, `blog.css` on the posts
+page, archives, and search results, `reports.css` on the Reports catalog, and
+`report.css` on individual reports. Write relative asset URLs from `assets/css/`,
 where the generated files are served. Run `npm run check:layout-css` to check the
 generated files.
 

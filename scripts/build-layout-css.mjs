@@ -63,8 +63,7 @@ const sharedModules = [
 	'blocks/share.css',
 	'sections/related-posts.css',
 	'pages/contact.css',
-	'pages/reports.css',
-	'pages/report.css',
+	'components/report-cards.css',
 	'components/report-card-overrides.css',
 	'sections/reports.css',
 	'sections/ranking-visibility.css',
@@ -82,6 +81,8 @@ const bundles = {
 	],
 	'active-incident.css': ['pages/active-incident.css'],
 	'blog.css': ['pages/blog.css'],
+	'reports.css': ['pages/reports.css'],
+	'report.css': ['pages/report.css'],
 };
 
 for (const [filename, modules] of Object.entries(bundles)) {
