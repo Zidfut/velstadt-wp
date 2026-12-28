@@ -66,6 +66,8 @@ page, archives, and search results, `reports.css` on the Reports catalog,
 and `ransomware-profile.css` on individual profiles. Single entries also load
 `article.css` before any report- or profile-specific styles. The Services and
 Awards & Recognition templates load `services.css` and `awards.css`, respectively.
+The Content Page template, individual reports, and Ransomware profiles share
+`content.css`.
 Gutenberg block styles remain in `styles.css`, which the editor also loads.
 
 Write relative asset URLs from `assets/css/`, where the generated files are served.
