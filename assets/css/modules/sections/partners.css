@@ -1,0 +1,108 @@
+
+.partners {
+    background-color: #12101e;
+
+    .partners__container {
+        padding-inline: 0;
+    }
+
+    .partners__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+        padding-block: 24px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding-inline: 32px;
+
+        @media(width <= 1200px) {
+            padding-inline: 24px;
+        }
+
+        @media(width <= 768px) {
+            padding-inline: 16px;
+        }
+
+        @media(width <= 576px) {
+            padding-inline: 12px;
+            padding-block: 16px;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        
+        p {
+            font-family: var(--font-family);
+            font-weight: 500;
+            font-size: 14px;
+            line-height: 143%;
+            color: var(--gray-500);
+        }
+
+        a {
+            font-family: var(--font-family);
+            font-weight: 500;
+            font-size: 14px;
+            line-height: 143%;
+            color: var(--gray-500);
+            text-decoration: none;
+
+            &::after {
+                content: '';
+                flex-shrink: 0;
+                display: block;
+                height: 16px;
+                width: 16px;
+                background-image: none;
+                mask-image: url('../images/icons/arrow-narrow-up-right.svg'),  url('../images/icons/arrow-narrow-up-right.svg');
+                mask-repeat: no-repeat;
+                mask-position: 0 0, -16px 16px;
+                mask-size: contain;
+                transition: mask-position .3s;
+                background-color: var(--gray-500);
+            }
+
+            &:hover {
+                &::after {
+                    mask-position: 16px -16px, 0 0;
+                }
+            }
+        }
+    }
+    
+    .partners__slider {
+        padding-block: 32px;
+
+        @media(width <= 1200px) {
+            padding-inline: 12px;
+        }
+
+        @media(width <= 768px) {
+            padding-inline: 8px;
+            padding-block: 24px;
+        }
+
+        @media(width <= 576px) {
+            padding-inline: 0;
+        }
+
+        .swiper {
+        }
+
+        .swiper-wrapper {
+            transition-timing-function: linear;
+            align-items: center;
+        }
+
+        .swiper-slide {
+            width: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            img {
+                display: block;
+                width: auto;
+                max-width: 100%;
+            }
+        }
+    }
+}

@@ -1,0 +1,231 @@
+
+.awards {
+    border-bottom: 1px solid var(--gray-100);
+
+    .awards__container {
+        padding-block: var(--padding);
+        display: grid;
+        grid-template-columns: 1fr 1.6fr;
+        gap: 24px;
+
+        @media(width <= 1024px) {
+            gap: 16px;
+        }
+
+        @media(width <= 768px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .awards__main {
+        .awards__card {
+            height: 456px;
+
+            @media(width <= 1200px) {
+                height: 476px;
+            }
+
+            @media(width <= 1024px) {
+                height: 406px;
+            }
+
+            @media(width <= 768px) {
+                height: auto;
+                min-height: 300px;
+            }
+
+            @media(width <= 576px) {
+                min-height: 280px;
+            }
+
+            .awards__card-number {
+                font-family: var(--font-family);
+                font-weight: 500;
+                font-size: 64px;
+                line-height: 1.25;
+                color: var(--gray-900);
+
+                @media(width <= 1024px) {
+                    font-size: 56px;           
+                }
+            }
+
+            .awards__card-info {
+                padding-bottom: 24px;
+                margin-bottom: 24px;
+                border-bottom: 1px solid var(--gray-200);
+
+                @media(width <= 1024px) {
+                    padding-bottom: 16px;
+                    margin-bottom: 16px;
+                }
+            }
+
+            .awards__card-title {
+                font-family: var(--font-family);
+                font-weight: 500;
+                font-size: 24px;
+                line-height: 1.33;
+                color: var(--gray-900);
+
+                @media(width <= 1024px) {
+                    font-size: 18px;           
+                }
+
+                @media(width <= 576px) {
+                    font-size: 22px;           
+                }
+            }
+
+            .awards__card-details {
+                font-family: var(--font-family);
+                font-weight: 400;
+                font-size: 14px;
+                line-height: 1.43;
+                color: var(--gray-500);
+
+                @media(width <= 1024px) {
+                    font-size: 12px;           
+                }
+
+                @media(width <= 576px) {
+                    font-size: 14px;           
+                }
+            }
+        }
+    }
+
+    .awards__grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+
+        @media(width <= 1024px) {
+            gap: 16px;
+        }
+
+        @media(width <= 576px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .awards__card {
+        display: flex;
+        flex-shrink: 0;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: space-between;
+        border: 1px solid var(--gray-100);
+        border-radius: 8px;
+        padding: 24px;
+        background: var(--gray-50);
+        position: relative;
+
+        @media(width <= 1024px) {
+            padding: 16px;
+        }
+
+        @media(width <= 768px) {
+            min-height: 200px;
+        }
+
+        @media(width <= 576px) {
+            min-height: 180px;
+        }
+
+        .awards__card-img {
+            display: block;
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            max-width: 100px;
+
+            @media(width <= 1200px) {
+                max-width: 90px;
+            }
+
+            @media(width <= 1024px) {
+                top: 16px;
+                right: 16px;
+                max-width: 80px;
+            }
+        }
+
+        .awards__card-name {
+            display: inline-block;
+            font-family: var(--font-family);
+            font-weight: 500;
+            font-size: 14px;
+            line-height: 1.43;
+            color: var(--gray-500);
+        }
+
+        .awards__card-number {
+            display: inline-block;
+            font-family: var(--font-family);
+            font-weight: 500;
+            font-size: 40px;
+            line-height: 1.2;
+            color: var(--gray-900);
+
+            @media(width <= 1024px) {
+                font-size: 36px;
+            }
+        }
+
+        .awards__card-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-start;
+            gap: 8px;
+            
+            @media(width <= 1024px) {
+                gap: 4px;
+            }
+        }
+
+        .awards__card-title {
+            display: inline-block;
+            font-family: var(--font-family);
+            font-weight: 500;
+            font-size: 18px;
+            line-height: 1.33;
+            color: var(--gray-900);
+
+            @media(width <= 1024px) {
+                font-size: 14px;
+            }
+
+            @media(width <= 576px) {
+                font-size: 16px;
+            }
+        }
+
+        .awards__card-details {
+            display: inline-block;
+            font-family: var(--font-family);
+            font-weight: 400;
+            font-size: 14px;
+            line-height: 1.43;
+            color: var(--gray-500);
+
+            @media(width <= 1024px) {
+                font-size: 10px;
+            }
+
+            @media(width <= 576px) {
+                font-size: 12px;
+            }
+        }
+
+        .awards__card-link {
+            font-family: var(--font-family);
+            font-weight: 500;
+            font-size: 14px;
+            line-height: 1.43;
+            color: var(--gray-900);
+            text-decoration: none;
+        }
+    }
+}

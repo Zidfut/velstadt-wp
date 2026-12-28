@@ -1,0 +1,4 @@
+.ranking__timeline[hidden],
+.ranking__timeline-item[hidden] {
+    display: none !important;
+}

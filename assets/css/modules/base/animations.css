@@ -1,0 +1,10 @@
+
+@keyframes slideUpDown {
+    from {
+        top: 44px;
+    }
+
+    to {
+        top: calc(100% - 44px);
+    }
+}

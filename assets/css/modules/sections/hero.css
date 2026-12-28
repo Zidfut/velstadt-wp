@@ -1,0 +1,112 @@
+
+.hero {
+    background-image: url('../images/hero-bg.svg?v=2');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+
+    .hero__content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding-block: 64px;
+        gap: 24px;
+        max-width: 740px;
+        margin: 0 auto;
+
+        @media(width <= 768px) {
+            padding-block: 48px;
+            gap: 16px;
+            max-width: 560px;
+        }
+
+        @media(width <= 576px) {
+            padding-block: 32px;
+            gap: 16px;
+            max-width: 100%;
+        }
+        
+        .hero__buttons {
+            margin-top: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+
+            @media(width <= 768px) {
+                margin-top: 32px;
+                gap: 16px;
+            }
+
+            @media(width <= 576px) {
+                margin-top: 16px;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+        }
+    
+        .hero__subtitle {
+            font-family: var(--font-family);
+            font-weight: 500;
+            font-size: 14px;
+            line-height: 1.43;
+            text-align: center;
+            color: rgba(222, 217, 227, 0.6);
+
+            @media(width <= 576px) {
+                font-size: 12px;
+            }
+        }
+    
+        .hero__title {
+            font-family: var(--font-family);
+            font-weight: 500;
+            font-size: 60px;
+            line-height: 1.07;
+            text-align: center;
+            color: var(--back);
+
+            @media(width <= 768px) {
+                font-size: 48px;
+            }
+
+            @media(width <= 576px) {
+                font-size: 32px;
+            }
+    
+            span {
+                display: block;
+                background: linear-gradient(90deg, #6d4aff 0%, #8177f6 45%, #6fa8ed 75%, #58c7e8 100%);
+                background-clip: text;
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+        }
+    
+        .hero__description {
+            font-family: var(--font-family);
+            font-weight: 400;
+            font-size: 20px;
+            line-height: 1.4;
+            text-align: center;
+            color: var(--gray-200);
+
+            @media(width <= 768px) {
+                font-size: 16px;
+            }
+
+            @media(width <= 576px) {
+                font-size: 14px;
+            }
+        }
+    }
+
+    .hero__img {
+        display: block;
+        width: auto;
+        max-width: 100%;
+    }
+
+}

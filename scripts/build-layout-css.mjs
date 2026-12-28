@@ -1,0 +1,93 @@
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+
+const sourceDir = new URL('../assets/css/modules/', import.meta.url);
+const output = new URL('../assets/css/styles.css', import.meta.url);
+
+// This order preserves the cascade of the original stylesheet.
+const modules = [
+	'base/tokens.css',
+	'base/fonts.css',
+	'base/animations.css',
+	'base/layout.css',
+	'components/button.css',
+	'components/arrow-link.css',
+	'components/section.css',
+	'components/header.css',
+	'components/footer.css',
+	'sections/hero.css',
+	'sections/partners.css',
+	'sections/cta.css',
+	'sections/subscribe.css',
+	'components/author-initials.css',
+	'components/form.css',
+	'sections/blog.css',
+	'sections/resources.css',
+	'sections/customer.css',
+	'sections/expertise.css',
+	'sections/awards.css',
+	'sections/advantages.css',
+	'sections/about.css',
+	'sections/services.css',
+	'sections/phantom.css',
+	'sections/security.css',
+	'sections/services-hero.css',
+	'sections/challenge.css',
+	'sections/testing.css',
+	'sections/media.css',
+	'sections/timeline.css',
+	'sections/faq.css',
+	'pages/ransomware-catalog.css',
+	'pages/content.css',
+	'sections/awards-cards.css',
+	'sections/feedback.css',
+	'sections/ranking.css',
+	'pages/blog.css',
+	'components/breadcrumbs.css',
+	'components/reading-toc.css',
+	'pages/post.css',
+	'pages/ransomware-profile.css',
+	'components/heading-eyebrow.css',
+	'blocks/layout.css',
+	'blocks/code.css',
+	'blocks/media.css',
+	'blocks/table.css',
+	'blocks/core-table.css',
+	'blocks/core-video.css',
+	'blocks/key-takeaways.css',
+	'blocks/details.css',
+	'blocks/report-key-findings.css',
+	'blocks/points.css',
+	'blocks/action-rows.css',
+	'blocks/quote.css',
+	'blocks/note.css',
+	'blocks/metrics.css',
+	'blocks/faq.css',
+	'blocks/sources.css',
+	'blocks/related-reading.css',
+	'blocks/download.css',
+	'components/author.css',
+	'blocks/share.css',
+	'sections/related-posts.css',
+	'pages/contact.css',
+	'pages/active-incident.css',
+	'pages/reports.css',
+	'pages/report.css',
+	'components/report-card-overrides.css',
+	'sections/reports.css',
+	'sections/ranking-visibility.css',
+];
+
+const stylesheet = Buffer.concat(
+	modules.map((filename) => readFileSync(new URL(filename, sourceDir)))
+);
+const current = existsSync(output) ? readFileSync(output) : undefined;
+
+if (current?.equals(stylesheet)) {
+	console.log('assets/css/styles.css is up to date.');
+} else if (process.argv.includes('--check')) {
+	console.error('assets/css/styles.css is out of date. Run npm run build:layout-css.');
+	process.exitCode = 1;
+} else {
+	writeFileSync(output, stylesheet);
+	console.log('Built assets/css/styles.css.');
+}

@@ -1,0 +1,99 @@
+:root {
+	--primary-50: #f3f2ff;
+	--primary-100: #eae8ff;
+	--primary-200: #d7d4ff;
+	--primary-300: #b9b1ff;
+	--primary-400: #9685ff;
+	--primary-500: #6d4aff;
+	--primary-600: #6330f7;
+	--primary-700: #551ee3;
+	--primary-800: #4618bf;
+	--primary-900: #3b169c;
+	--primary-950: #220b6a;
+
+	--gray-50: #f8f7fc;
+	--gray-100: #f0eff8;
+	--gray-150: #e7e4f0;
+	--gray-200: #ddd9ea;
+	--gray-300: #c1bbce;
+	--gray-400: #9b93ad;
+	--gray-500: #756e88;
+	--gray-600: #595269;
+	--gray-700: #3e384f;
+	--gray-800: #28243b;
+	--gray-900: #11101f;
+	--gray-950: #080812;
+
+	--white: #fff;
+	--back: #fdfcfc;
+	--background: #fdfcfc;
+	--surface: #f5f3f1;
+	--border: #edebe9;
+	--border-icon: #dedcda;
+
+	--blue-50: #e7f7f9;
+	--blue-100: #d4f1f6;
+	--blue-200: #b2f1ff;
+	--blue-300: #66e1ff;
+	--blue-400: #2dc5ee;
+	--blue-500: #0aa4d0;
+	--blue-600: #248ebc;
+	--blue-700: #2a7aa0;
+	--blue-800: #266381;
+	--blue-900: #1f4f6a;
+	--blue-950: #092e43;
+
+	--red-50: #fff1f1;
+	--red-100: #ffe0df;
+	--red-200: #ffc6c5;
+	--red-300: #ff9f9d;
+	--red-400: #ff6764;
+	--red-500: #ff3d39;
+	--red-600: #ed1915;
+	--red-700: #c8110d;
+	--red-800: #a5120f;
+	--red-900: #881614;
+	--red-950: #4b0504;
+
+	--green-50: #f3faf8;
+	--green-100: #e4f5f1;
+	--green-200: #ade2d3;
+	--green-300: #7cccb8;
+	--green-400: #66baa8;
+	--green-500: #379582;
+	--green-600: #2a7769;
+	--green-700: #256056;
+	--green-800: #214e47;
+	--green-900: #20413c;
+	--green-950: #0d2623;
+
+	--orange-50: #fff7ed;
+	--orange-100: #ffedd5;
+	--orange-200: #fed7aa;
+	--orange-300: #fdba74;
+	--orange-400: #fb923c;
+	--orange-500: #f97316;
+	--orange-600: #ea580c;
+	--orange-700: #c2410c;
+	--orange-800: #9a3412;
+	--orange-900: #7c2d12;
+	--orange-950: #431407;
+
+    --font-family: "Onest", sans-serif;
+    --second-family: "Inter", sans-serif;
+    --third-family: "IBM Plex Mono", sans-serif;
+
+    --padding: 32px;
+
+    @media(width <= 1200px) {
+        --padding: 24px;
+    }
+
+    @media(width <= 768px) {
+        --padding: 16px;
+    }
+
+    @media(width <= 576px) {
+        --padding: 12px;
+    }
+}

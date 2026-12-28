@@ -1,0 +1,177 @@
+
+.page {
+
+    .section__header-container {
+        padding-block: 128px 32px;
+
+        @media(width <= 1200px) {
+            padding-block: 104px 24px;
+        }
+
+        @media(width <= 1024px) {
+            padding-block: 96px 24px;
+        }
+
+        @media(width <= 768px) {
+            padding-block: 64px 24px;
+        }
+
+        .section__header-left {
+            max-width: 740px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-start;
+        }
+
+        .section__subtitle {
+            margin-bottom: 12px;
+        }
+
+        p {
+            margin-top: 32px;
+        }
+
+        .section__header-info {
+            margin-top: 64px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-start;
+            gap: 4px;
+            font-family: var(--font-family);
+            font-weight: 400;
+            font-size: 12px;
+            line-height: 1.33;
+            color: var(--gray-500);
+
+            @media(width <= 1200px) {
+                margin-top: 56px;
+            }
+            @media(width <= 1024px) {
+                margin-top: 40px;
+            }
+            @media(width <= 768px) {
+                margin-top: 32px;
+            }
+
+            .date {
+                display: inline-block;
+                font-weight: 500;
+                font-size: 14px;
+                line-height: 1.43;
+                color: var(--gray-900);
+            }
+        }
+    }
+
+    .page__container {
+        padding: 0;
+        display: grid;
+        grid-template-columns: 1fr 0.55fr;
+
+        @media(width <= 1024px) {
+            grid-template-columns: 1fr;
+        }
+
+        &.page__container--wide {
+            grid-template-columns: 1fr;
+
+            .page__content {
+                border-right: 0;
+            }
+        }
+    }
+
+    .page__content {
+        padding: var(--padding) var(--padding) 96px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 16px;
+        border-right: 1px solid var(--gray-100);
+        font-family: var(--font-family);
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 1.5;
+        color: var(--gray-500);
+
+        @media(width <= 1200px) {
+            padding: var(--padding) var(--padding) 72px;
+        }
+
+        @media(width <= 1024px) {
+            padding: var(--padding) var(--padding) 64px;
+            border-right: none;
+        }
+
+        @media(width <= 768px) {
+            padding: var(--padding) var(--padding) 48px;
+        }
+
+        @media(width <= 768px) {
+            padding: var(--padding) var(--padding) 36px;
+        }
+
+        & > h1 { font-size: 32px; }
+        & > h2,
+        & > .report-editor-section > .wp-block-group__inner-container > h2,
+        & > .report-research-team > h2 { font-size: 24px; }
+        & > h3 { font-size: 20px; }
+        & > h4 { font-size: 18px; }
+        & > h5 { font-size: 16px; }
+
+        & > :is(h1, h2, h3, h4, h5, h6),
+        & > .report-editor-section > .wp-block-group__inner-container > h2,
+        & > .report-research-team > h2 {
+            font-weight: 500;
+            line-height: 1.33;
+            letter-spacing: -0.02em;
+            color: var(--gray-900);
+            scroll-margin-top: 112px;
+        }
+
+        & > :is(h1, h2, h3, h4, h5, h6):not(:first-child) {
+            margin-top: 48px;
+        }
+
+        & > .is-style-heading-eyebrow {
+            &:not(:first-child) {
+                margin-top: 48px;
+            }
+
+            & + :is(h1, h2, h3, h4, h5, h6) {
+                margin-top: 0;
+            }
+        }
+
+        a:not([class]) {
+            color: var(--primary-500);
+            text-underline-offset: 3px;
+        }
+
+        & > :is(ol, ul),
+        & > .report-editor-section > .wp-block-group__inner-container > :is(ol, ul) {
+            padding-left: 20px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+    }
+
+    .page__sidebar {
+        padding: 128px 24px 24px;
+
+        @media(width <= 1024px) {
+            display: none;
+        }
+
+        .reading__toc {
+            position: sticky;
+            top: 128px;
+        }
+    }
+}

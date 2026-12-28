@@ -1,0 +1,201 @@
+
+.testing {
+    border-bottom: 1px solid var(--gray-100);
+
+    .testing__container {
+        display: grid;
+        grid-template-columns: 1fr 1.55fr;
+        padding: 0;
+
+        @media(width <= 768px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .testing__main {
+        padding: var(--padding);
+        border-right: 1px solid var(--gray-100);
+
+        @media(width <= 1200px) {
+            padding: 14px 14px 14px var(--padding);
+        }
+
+        @media(width <= 768px) {
+            border-right: none;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .testing__preview {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-end;
+            gap: 12px;
+            padding: var(--padding);
+            border-radius: 24px;
+            background-image: url('../images/advantages-card-bg.png');
+            background-image: image-set(url('../images/advantages-card-bg.webp') type('image/webp'), url('../images/advantages-card-bg.png') type('image/png'));
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            aspect-ratio: 500 / 548;
+
+            @media(width <= 1024px) {
+                aspect-ratio: initial;
+                height: 100%;
+                min-height: 320px;
+            }
+            
+
+            .testing__preview-subtitle {
+                font-family: var(--font-family);
+                font-weight: 500;
+                font-size: 14px;
+                line-height: 1.43;
+                color: var(--white);
+                margin-bottom: auto;
+
+                @media(width <= 1024px) {
+                    
+                }
+
+                @media(width <= 768px) {
+                    
+                }
+            }
+
+            .testing__preview-title {
+                font-family: var(--font-family);
+                font-weight: 500;
+                font-size: 24px;
+                line-height: 1.33;
+                color: var(--white);
+                
+                @media(width <= 768px) {
+                    font-size: 32px;
+                }
+
+                @media(width <= 576px) {
+                    font-size: 18px;
+                }
+            }
+
+            .testing__preview-description {
+                font-family: var(--font-family);
+                font-weight: 400;
+                font-size: 14px;
+                line-height: 1.43;
+                color: var(--white);
+
+                @media(width <= 1024px) {
+                    font-size: 12px;
+                }
+
+                @media(width <= 768x) {
+                    font-size: 14px;
+                }
+            }
+        }
+    }
+
+    .testing__grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+
+        @media(width <= 576px) {
+            grid-template-columns: 1fr;
+        }
+
+        .testing__card {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-end;
+            gap: 12px;
+            padding: var(--padding);
+
+            @media(width <= 1200px) {
+                padding: 14px;
+            }
+
+            @media(width <= 1024px) {
+                gap: 8px;
+            }
+
+            @media(width <= 768px) {
+                padding-inline: 24px;
+            }
+
+            @media(width <= 576px) {
+                padding-inline: 16px;
+
+                &:not(:last-child) {
+                    border-bottom: 1px solid var(--gray-100);
+                }
+            }
+
+            &:nth-child(odd) {
+                border-right: 1px solid var(--gray-100);
+
+                @media(width <= 576px) {
+                    border-right: none;
+                }
+            }
+
+            &:nth-child(n + 3) {
+                border-top: 1px solid var(--gray-100);
+
+                @media(width <= 576px) {
+                    border-top: none;
+                }
+            }
+
+            .testing__card-subtitle {
+                display: inline-block;
+                font-family: var(--font-family);
+                font-weight: 500;
+                font-size: 14px;
+                line-height: 1.43;
+                color: var(--gray-500);
+                margin-bottom: auto;
+
+                @media(width <= 1024px) {
+                    font-size: 12px;
+                }
+            }
+
+            .testing__card-title {
+                font-family: var(--font-family);
+                font-weight: 500;
+                font-size: 20px;
+                line-height: 1.4;
+                color: var(--gray-900);
+
+                @media(width <= 1024px) {
+                    font-size: 16px;
+                }
+
+                @media(width <= 768px) {
+                    font-size: 18px;
+                }
+            }
+
+            .testing__card-description {
+                display: inline-block;
+                font-family: var(--font-family);
+                font-weight: 400;
+                font-size: 14px;
+                line-height: 1.43;
+                color: var(--gray-500);
+
+                @media(width <= 1024px) {
+                    font-size: 12px;
+                }
+
+                @media(width <= 768px) {
+                    font-size: 14px;
+                }
+            }
+        }
+    }
+}

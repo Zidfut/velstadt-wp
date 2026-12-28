@@ -1,0 +1,115 @@
+
+.share {
+    width: 100%;
+    border-radius: 16px;
+    padding: 40px;
+    background:
+    radial-gradient(60.91% 78.47% at 65.54% 100%, #0089ca 0%, rgba(0, 137, 202, 0) 100%),
+    radial-gradient(80.46% 120.89% at 100% 0%, #6d4aff 0%, rgba(109, 74, 255, 0) 100%),
+    #12101e;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+
+    @media(width <= 768px) {
+        padding: 32px;
+    }
+
+    @media(width <= 576px) {
+        padding: 24px;
+    }
+
+    &.bg--light {
+        background: radial-gradient(64.09% 129.89% at 77.87% 97.18%, rgba(85, 214, 245, 0.5) 0%, rgba(85, 214, 245, 0) 100%), radial-gradient(80.46% 120.89% at 100% 0%, rgba(185, 177, 255, 0.5) 0%, rgba(185, 177, 255, 0) 100%), var(--gray-50);
+
+        .share__socials a {
+            border-color: var(--gray-200);
+
+            img {
+                filter: brightness(0.5);
+            }
+        }
+
+        .share__title {
+            color: var(--gray-900);
+        }
+
+        p {
+            color: var(--gray-700);
+        }
+    }
+
+    .share__col {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 16px;
+        max-width: 442px;
+
+        @media(width <= 768px) {
+            max-width: 100%;
+        }
+    }
+
+    .share__subtitle {
+        display: inline-block;
+        font-family: var(--font-family);
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 1.43;
+        color: var(--primary-400);
+    }
+
+    .share__title {
+        font-family: var(--font-family);
+        font-weight: 500;
+        font-size: 24px;
+        line-height: 1.33;
+        color: var(--background);
+    }
+
+    p {
+        font-family: var(--font-family);
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 1.5;
+        color: var(--gray-300);
+    }
+
+    .share__socials {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 8px;
+        list-style: none;
+
+        a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 1px solid rgba(222, 217, 227, 0.2);
+            border-radius: 6px;
+            padding: 4px;
+            width: 32px;
+            height: 32px;
+            transition: background-color .2s ease;
+
+            @media(hover: hover) {
+                &:hover {
+                    background-color: rgba(255,255,255,.2);
+                }
+            }
+
+            img {
+                display: block;
+                width: 16px;
+                height: 16px;
+                object-fit: contain;
+            }
+        }
+    }
+}

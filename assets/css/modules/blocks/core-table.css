@@ -1,0 +1,177 @@
+
+.wp-block-table {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    overflow-x: auto;
+    font-family: var(--font-family);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.43;
+    color: var(--gray-600);
+
+    table {
+        --core-table-columns: 1;
+        width: 100%;
+        min-width: calc(var(--core-table-columns) * 160px);
+        margin: 0;
+        overflow: hidden;
+        border: 1px solid var(--gray-150);
+        border-radius: 12px;
+        border-collapse: separate;
+        border-spacing: 0;
+        font: inherit;
+
+        &:has(tr > :nth-child(2)) {
+            --core-table-columns: 2;
+        }
+
+        &:has(tr > :nth-child(3)) {
+            --core-table-columns: 3;
+        }
+
+        &:has(tr > :nth-child(4)) {
+            --core-table-columns: 4;
+        }
+
+        &:has(tr > :nth-child(5)) {
+            --core-table-columns: 5;
+        }
+
+        &:has(tr > :nth-child(6)) {
+            --core-table-columns: 6;
+        }
+
+        &:has(tr > :nth-child(7)) {
+            --core-table-columns: 7;
+        }
+
+        &:has(tr > :nth-child(8)) {
+            --core-table-columns: 8;
+        }
+
+        &:has(tr > :nth-child(9)) {
+            --core-table-columns: 9;
+        }
+
+        &:has(tr > :nth-child(10)) {
+            --core-table-columns: 10;
+        }
+
+        &:has(tr > :nth-child(11)) {
+            --core-table-columns: 11;
+        }
+
+        &:has(tr > :nth-child(12)) {
+            --core-table-columns: 12;
+        }
+
+        &:not(.has-background) {
+            background: var(--background);
+
+            thead {
+                td, th {
+                    background: var(--gray-50);
+                }
+            }
+        }
+
+        &:not(.has-text-color) {
+            th, thead td {
+                color: var(--gray-900);
+            }
+        }
+
+        thead, tfoot {
+            border: 0;
+        }
+
+        td, th {
+            padding: 12px 16px;
+            border: 0;
+            border-bottom: 1px solid var(--gray-150);
+            vertical-align: top;
+            overflow-wrap: anywhere;
+            font: inherit;
+            color: inherit;
+
+            &[data-align="center"] {
+                text-align: center;
+            }
+
+            &[data-align="right"] {
+                text-align: right;
+            }
+
+            a {
+                color: var(--primary-500);
+                text-decoration: underline;
+                text-decoration-skip-ink: none;
+            }
+        }
+
+        th {
+            font-weight: 500;
+            text-align: left;
+        }
+
+        thead {
+            td, th {
+                padding: 16px 24px;
+                font-size: 16px;
+                font-weight: 500;
+                line-height: 1.5;
+            }
+        }
+
+        tbody {
+            tr:last-child {
+                td, th {
+                    border-bottom: 0;
+                }
+            }
+        }
+
+        tfoot {
+            td, th {
+                border-top: 1px solid var(--gray-150);
+                border-bottom: 0;
+                font-weight: 500;
+            }
+        }
+    }
+
+    figcaption {
+        margin-top: 12px;
+        margin-bottom: 0;
+        font-family: var(--font-family);
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 1.43;
+        text-align: left;
+        color: var(--gray-500);
+
+        &.has-text-align-center {
+            text-align: center;
+        }
+
+        &.has-text-align-right {
+            text-align: right;
+        }
+    }
+
+    &.is-style-stripes {
+        border-bottom: 0;
+
+        tbody {
+            tr:nth-child(odd) {
+                background: var(--gray-50);
+            }
+        }
+
+        td, th {
+            border-bottom-color: var(--gray-150);
+        }
+    }
+}

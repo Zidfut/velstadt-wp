@@ -1,0 +1,111 @@
+
+.cta {
+
+    .cta__wrap {
+        padding-block: 32px;
+
+        @media(width <= 1200px) {
+            padding-block: 16px;
+        }
+
+        @media(width <= 768px) {
+            padding-block: 12px;
+        }
+
+    }
+
+    .cta__block {
+        background-color: #12101e;
+        position: relative;
+        z-index: 0;
+        border-radius: 24px;
+        padding: 80px;
+        overflow: hidden;
+
+        @media(width <= 1024px) {
+            padding: 60px;
+        }
+
+        @media(width <= 768px) {
+            padding: 40px;
+        }
+
+        @media(width <= 576px) {
+            padding: 24px;
+        }
+
+        &::after {
+            content: '';
+            display: block;
+            border-radius: 24px;
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(60.91% 78.47% at 65.54% 100%, #0089ca 0%, rgba(0, 137, 202, 0) 100%), radial-gradient(80.46% 120.89% at 100% 0%, #6d4aff 0%, rgba(109, 74, 255, 0) 100%);
+            z-index: -1;
+        }
+
+        .cta__content {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-start;
+            gap: 16px;
+            max-width: 680px;
+
+            @media(width <= 576px) {
+                gap: 12px;
+            }
+        }
+
+        .cta__buttons {
+            margin-top: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 16px;
+            flex-wrap: wrap;
+
+            @media(width <= 576px) {
+                margin-top: 24px;
+                gap: 8px;
+            }
+        }
+
+        .cta__step {
+            font-family: var(--font-family);
+            font-weight: 500;
+            font-size: 14px;
+            line-height: 1.43;
+            color: rgba(255, 255, 255, 0.5);
+
+            @media(width <= 576px) {
+                font-size: 12px;
+            }
+        }
+
+        .cta__title {
+            font-family: var(--font-family);
+            font-weight: 500;
+            font-size: 40px;
+            line-height: 1.2;
+            color: var(--back);
+            text-wrap-style: balance;
+
+            @media(width <= 576px) {
+                font-size: 32px;
+            }
+        }
+
+        .cta__subtitle {
+            font-family: var(--font-family);
+            font-weight: 400;
+            font-size: 16px;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.6);
+
+            @media(width <= 576px) {
+                font-size: 14px;
+            }
+        }
+    }
+}

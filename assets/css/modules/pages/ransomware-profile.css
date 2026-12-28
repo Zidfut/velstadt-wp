@@ -1,0 +1,21 @@
+
+.single-velstadt_ransomware .page__content {
+    --content-flow-gap: 16px;
+    --content-block-spacing: 64px;
+
+    @media(width <= 768px) {
+        --content-block-spacing: 32px;
+    }
+
+    & > :is(.post__block, .share) {
+        margin-bottom: 0;
+    }
+
+    & > :is(.post__block, .share):not(:first-child), & > :is(.post__block, .share) + :not(:first-child) {
+        margin-top: calc(var(--content-block-spacing) - var(--content-flow-gap));
+    }
+
+    & > :is(h1, h2, h3, h4, h5, h6, .is-style-heading-eyebrow) + :is(.post__block, .share) {
+        margin-top: calc(24px - var(--content-flow-gap));
+    }
+}

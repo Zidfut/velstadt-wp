@@ -1,0 +1,29 @@
+.reports__section {
+    .section__header-container {
+        padding-block: 64px;
+        align-items: flex-end;
+
+        @media(width <= 768px) {
+            padding-block: 40px;
+        }
+
+        @media(width <= 576px) {
+            align-items: stretch;
+        }
+    }
+
+    .section__header-left {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .section__header-right {
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .section__header-right .link {
+        font-size: 14px;
+        line-height: 20px;
+    }
+}

@@ -1,0 +1,146 @@
+
+.awards__cards {
+    border-bottom: 1px solid var(--gray-100);
+
+    .awards__cards-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(282px, 1fr));
+        gap: 24px;
+        padding-block: var(--padding);
+    
+        .awards__cards-item {
+            padding: 32px;
+            border: 1px solid var(--gray-100);
+            border-radius: 20px;
+            background: var(--background);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+
+            @media(width <= 768px) {
+                padding: 24px;
+            }
+
+            @media(width <= 576px) {
+                padding: 16px;
+            }
+    
+            &::before {
+                content: '';
+                display: block;
+                width: 200px;
+                height: 200px;
+                border-radius: 100%;
+                filter: blur(300px);
+                position: absolute;
+                z-index: -1;
+                pointer-events: none;
+            }
+    
+            &:nth-child(1) {
+                &::before {
+                    top: 100%;
+                    right: 100%;
+                    transform: translate(50%, -50%);
+                    background-color: var(--primary-500);
+                }
+            }
+    
+            &:nth-child(2) {
+                &::before {
+                    bottom: 100%;
+                    left: 100%;
+                    transform: translate(-50%, 50%);
+                    background-color: var(--orange-400);
+                }
+            }
+    
+            .awards__cards-top {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                text-decoration: none;
+    
+                .awards__cards-header {
+                    display: flex;
+                    align-items: center;
+                    justify-content: flex-start;
+                    gap: 12px;
+                }
+            }
+    
+            .awards__cards-icon {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 8px;
+                border: 1px solid var(--gray-150);
+                border-radius: 16px;
+                width: 64px;
+                height: 64px;
+                flex-shrink: 0;
+                background: var(--background);
+            }
+    
+            .awards__cards-name {
+                display: inline-block;
+                font-family: var(--font-family);
+                font-weight: 500;
+                font-size: 18px;
+                line-height: 1.33;
+                color: var(--gray-900);
+            }
+    
+            .awards__cards-rating {
+                display: inline-flex;
+                align-items: flex-start;
+                justify-content: flex-start;
+                gap: 8px;
+                font-family: var(--font-family);
+                font-weight: 500;
+                font-size: 40px;
+                line-height: 120%;
+                color: var(--gray-900);
+    
+                &::after {
+                    content: '';
+                    display: block;
+                    height: 16px;
+                    width: 16px;
+                    flex-shrink: 0;
+                    background-image: url('../images/icons/star.svg');
+                    background-repeat: no-repeat;
+                    background-position: center;
+                    background-size: contain;
+                }
+            }
+    
+            .awards__cards-bot {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                justify-content: flex-start;
+                gap: 8px;
+            }
+    
+            .awards__cards-title {
+                font-family: var(--font-family);
+                font-weight: 500;
+                font-size: 18px;
+                line-height: 1.33;
+                color: var(--gray-900);
+            }
+    
+            p {
+                font-family: var(--font-family);
+                font-weight: 400;
+                font-size: 12px;
+                line-height: 1.33;
+                color: var(--gray-500);
+            }
+        }
+    }
+}

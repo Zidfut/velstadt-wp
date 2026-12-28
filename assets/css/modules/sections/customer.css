@@ -1,0 +1,149 @@
+
+.customer {
+    border-bottom: 1px solid var(--gray-100);
+
+    .customer__container {
+        padding-block: 24px;
+    }
+
+    .swiper-wrapper {
+        align-items: stretch;
+    }
+
+    .customer__card {
+        border: 1px solid var(--gray-100);
+        border-radius: 24px;
+        padding: 24px;
+        background-color: var(--gray-50 );
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 56px;
+        width: 389px;
+        height: initial;
+        text-decoration: none;
+        z-index: 1;
+        overflow: hidden;
+        position: relative;
+
+        &::after {
+            content: '';
+            display: block;
+            border-radius: 24px;
+            background-image: url('../images/advantages-card-bg.png');
+            background-image: image-set(url('../images/advantages-card-bg.webp') type('image/webp'), url('../images/advantages-card-bg.png') type('image/png'));
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity .2s ease;
+            z-index: -1;
+        }
+
+        @media(hover: hover) {
+            &:hover {
+                &::after {
+                    opacity: 1;
+                }
+
+                .customer__card-quote {
+                    color: var(--background);
+                }
+                .customer__card-info {
+                    .customer__card-issue {
+                        color: var(--background);
+                    }
+                    .customer__card-service {
+                        color: var(--gray-300);
+                    }
+                }
+
+                .customer__card-footer {
+                    border-color: rgba(255, 255, 255, 0.1);
+
+                    img {
+                        filter: brightness(0) invert(1);
+                    }
+                }
+
+                .link--arrow {
+                    &::after {
+                        background-position: 16px -16px, 0 0;
+                        filter: brightness(0) invert(1);
+                    }
+                }
+            }
+        }
+
+        @media(width <= 768px) {
+            width: 320px;
+        }
+
+        @media(width <= 576px) {
+            width: 280px;
+            padding: 16px;
+        }
+
+        .customer__card-quote {
+            font-family: var(--font-family);
+            font-weight: 500;
+            font-size: 20px;
+            line-height: 1.4;
+            color: var(--gray-900);
+            transition: color .2s ease;
+
+            @media(width <= 576px) {
+              font-size: 18px;  
+            }
+        }
+
+        .customer__card-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-start;
+            gap: 8px;
+            
+            .customer__card-issue {
+                display: inline-block;
+                font-family: var(--font-family);
+                font-weight: 500;
+                font-size: 20px;
+                line-height: 1.4;
+                color: var(--gray-900);
+                transition: color .2s ease;
+
+            }
+
+            .customer__card-service {
+                display: inline-block;
+                font-family: var(--font-family);
+                font-weight: 400;
+                font-size: 12px;
+                line-height: 1.33;
+                color: var(--gray-500);
+                transition: color .2s ease;
+            }
+        }
+
+        .customer__card-footer {
+            width: 100%;
+            border-top: 1px dashed var(--border-icon);
+            padding-top: 32px;
+
+            @media(width <= 576px) {
+                padding-top: 24px;
+            }
+        }
+
+        .link--arrow {
+            &:hover {
+                background-position: inherit;
+            }
+        }
+
+    }
+}

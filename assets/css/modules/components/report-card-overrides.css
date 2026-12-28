@@ -1,0 +1,26 @@
+
+:is(.report__page.post, .reports__section) {
+    .report__related-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        padding-inline: 0;
+
+        .reports__card {
+            border: 0;
+            border-radius: 0;
+        }
+
+        .reports__card + .reports__card {
+            border-inline-start: 1px solid var(--gray-100);
+        }
+
+        @media (width <= 768px) {
+            grid-template-columns: 1fr;
+
+            .reports__card + .reports__card {
+                border-inline-start: 0;
+                border-top: 1px solid var(--gray-100);
+            }
+        }
+    }
+}

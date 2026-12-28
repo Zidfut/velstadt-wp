@@ -51,6 +51,16 @@ $ composer install
 $ npm install
 ```
 
+### Velstadt layout styles
+
+Edit the CSS files in `assets/css/modules/` and run `npm run build:layout-css`
+to regenerate `assets/css/styles.css`. Commit the generated stylesheet whenever
+it changes. The build uses Node.js without npm dependencies.
+
+The module list in `scripts/build-layout-css.mjs` controls the cascade. Write
+relative asset URLs from `assets/css/`, where the generated stylesheet is served.
+Run `npm run check:layout-css` to verify that the saved stylesheet matches the modules.
+
 ### Available CLI commands
 
 `_s` comes packed with CLI commands tailored for WordPress theme development :

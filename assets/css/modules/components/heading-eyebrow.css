@@ -1,0 +1,7 @@
+
+:is(.page__content, .post__content) > p.is-style-heading-eyebrow {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--gray-500);
+}

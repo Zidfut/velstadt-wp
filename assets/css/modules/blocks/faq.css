@@ -1,0 +1,12 @@
+
+.faq__block {
+
+    .services__accardion {
+        .services__accardion-item {
+            .services__accardion-header,
+            .services__accardion-content {
+                padding-inline: 0;
+            }
+        }
+    }
+}

@@ -1,0 +1,51 @@
+
+.points {
+
+    .points__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        gap: 24px;
+    }
+
+    .points__card {
+        border: 1px solid var(--gray-100);
+        border-radius: 24px;
+        padding: 24px;
+        background: var(--gray-50);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 12px;
+
+        .points__card-icon {
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            padding: 12px;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            flex-shrink: 0;
+            align-items: center;
+            justify-content: center;
+            background: var(--gray-100);
+            margin-bottom: 56px;
+        }
+
+        .points__card-title {
+            font-family: var(--font-family);
+            font-weight: 400;
+            font-size: 14px;
+            line-height: 1.43;
+            color: var(--gray-500);
+        }
+
+        p {
+            font-family: var(--font-family);
+            font-weight: 400;
+            font-size: 14px;
+            line-height: 1.43;
+            color: var(--gray-900);
+        }
+    }
+}

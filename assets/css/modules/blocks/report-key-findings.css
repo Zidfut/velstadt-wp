@@ -1,0 +1,42 @@
+
+.report-key-findings {
+    display: grid;
+    gap: 16px;
+    color: var(--gray-500);
+    font: 400 16px / 1.5 var(--font-family);
+
+    .report-key-findings__heading {
+        color: var(--gray-900);
+        font-size: 24px;
+        font-weight: 500;
+        line-height: 1.33;
+        letter-spacing: -0.02em;
+    }
+
+    .report-key-findings__list {
+        display: grid;
+        gap: 16px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .report-key-findings__item {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+
+        p {
+            margin: 0;
+        }
+    }
+
+    .report-key-findings__icon {
+        display: block;
+        flex: 0 0 auto;
+        width: 24px;
+        max-height: 24px;
+        height: auto;
+        object-fit: contain;
+    }
+}

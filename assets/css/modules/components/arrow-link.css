@@ -1,0 +1,44 @@
+
+.link--arrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    
+    &::after {
+        content: '';
+        flex-shrink: 0;
+        display: block;
+        height: 16px;
+        width: 16px;
+        background-image: url('../images/icons/arrow-narrow-up-right.svg'),  url('../images/icons/arrow-narrow-up-right.svg');
+        background-repeat: no-repeat;
+        background-position: 0 0, -16px 16px;
+        background-size: contain;
+        transition: background-position .3s;
+    }
+
+    &:hover {
+        &::after {
+            background-position: 16px -16px, 0 0;
+        }
+    }
+
+    &.arrow--center {
+        position: relative;
+        &::after {
+            width: 20px;
+            height: 20px;
+            position: absolute;
+            top: 50%;
+            right: 24px;
+            transform: translateY(-50%);
+        }
+
+        &:hover {
+            &::after {
+                background-position: 20px -20px, 0 0;
+            }
+        }
+    }
+}
