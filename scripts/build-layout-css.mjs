@@ -25,16 +25,8 @@ const sharedModules = [
 	'sections/expertise.css',
 	'sections/about.css',
 	'sections/services.css',
-	'sections/services-hero.css',
-	'sections/challenge.css',
-	'sections/testing.css',
-	'sections/media.css',
-	'sections/timeline.css',
 	'sections/faq.css',
 	'pages/content.css',
-	'sections/awards-cards.css',
-	'sections/feedback.css',
-	'sections/ranking.css',
 	'components/breadcrumbs.css',
 	'components/reading-toc.css',
 	'components/heading-eyebrow.css',
@@ -61,7 +53,6 @@ const sharedModules = [
 	'components/report-cards.css',
 	'components/report-card-overrides.css',
 	'sections/reports.css',
-	'sections/ranking-visibility.css',
 ];
 
 const bundles = {
@@ -84,6 +75,19 @@ const bundles = {
 		'pages/post.css',
 		'components/author.css',
 		'sections/related-posts.css',
+	],
+	'services.css': [
+		'sections/services-hero.css',
+		'sections/challenge.css',
+		'sections/testing.css',
+		'sections/media.css',
+		'sections/timeline.css',
+	],
+	'awards.css': [
+		'sections/awards-cards.css',
+		'sections/feedback.css',
+		'sections/ranking.css',
+		'sections/ranking-visibility.css',
 	],
 };
 

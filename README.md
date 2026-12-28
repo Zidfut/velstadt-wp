@@ -63,8 +63,9 @@ loads `styles.css` globally, plus `home.css` on the front page,
 page, archives, and search results, `reports.css` on the Reports catalog,
 `report.css` on individual reports, `ransomware.css` on the Ransomware Encyclopedia,
 and `ransomware-profile.css` on individual profiles. Single entries also load
-`article.css` before any report- or profile-specific styles. Gutenberg block
-styles remain in `styles.css`, which the editor also loads.
+`article.css` before any report- or profile-specific styles. The Services and
+Awards & Recognition templates load `services.css` and `awards.css`, respectively.
+Gutenberg block styles remain in `styles.css`, which the editor also loads.
 
 Write relative asset URLs from `assets/css/`, where the generated files are served.
 Run `npm run check:layout-css` to check the generated files.
