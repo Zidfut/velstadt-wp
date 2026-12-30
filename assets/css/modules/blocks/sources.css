@@ -3,7 +3,10 @@
     counter-reset: source;
     
     .sources__item {
-        
+        & + .sources__item {
+            border-top: 1px solid var(--gray-100);
+        }
+
         &.link--arrow.arrow--center {
             padding: 24px 0;
             justify-content: flex-start;

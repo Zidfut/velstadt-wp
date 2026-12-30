@@ -82,7 +82,7 @@ $related        = velstadt_post_related_posts( $post_id, 3 );
 		</div>
 	</header>
 
-	<div class="record"><div class="container section__header-record section__lines"></div></div>
+	<?php get_template_part( 'template-parts/post/audio', null, array( 'post_id' => $post_id ) ); ?>
 
 	<div class="container post__container section__lines">
 		<article class="post__content">

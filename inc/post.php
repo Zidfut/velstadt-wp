@@ -42,6 +42,32 @@ function velstadt_register_heading_eyebrow_style() {
 }
 add_action( 'init', 'velstadt_register_heading_eyebrow_style' );
 
+/** Offer a card made of editable Gutenberg headings and paragraphs. */
+function velstadt_heading_card_variation( $variations, $block_type ) {
+	if ( 'core/group' !== $block_type->name ) {
+		return $variations;
+	}
+
+	$variations[] = array(
+		'name'        => 'velstadt-heading-card',
+		'title'       => __( 'Heading Card', 'velstadt' ),
+		'description' => __( 'Group headings and descriptions in a bordered card.', 'velstadt' ),
+		'category'    => 'velstadt-post',
+		'attributes'  => array( 'className' => 'heading-card' ),
+		'scope'       => array( 'inserter' ),
+		'isActive'    => array( 'className' ),
+		'innerBlocks' => array(
+			array( 'core/heading', array( 'level' => 4 ) ),
+			array( 'core/paragraph' ),
+			array( 'core/heading', array( 'level' => 5 ) ),
+			array( 'core/paragraph' ),
+		),
+	);
+
+	return $variations;
+}
+add_filter( 'get_block_type_variations', 'velstadt_heading_card_variation', 10, 2 );
+
 /** Register the custom SCF blocks used by posts. */
 function velstadt_register_post_blocks() {
 	if ( ! function_exists( 'acf_register_block_type' ) ) {

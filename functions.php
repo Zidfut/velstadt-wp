@@ -309,6 +309,14 @@ function velstadt_scripts() {
 		wp_enqueue_script( 'comment-reply' );
 	}
 
+	wp_register_script(
+		'velstadt-article-audio',
+		get_template_directory_uri() . '/assets/js/article-audio.js',
+		array(),
+		$asset_version( '/assets/js/article-audio.js' ),
+		true
+	);
+
 	if ( is_page_template( 'page-request-demo.php' ) ) {
 		wp_enqueue_script( 'velstadt-request-demo', get_template_directory_uri() . '/assets/js/request-demo.js', array( 'contact-form-7' ), $asset_version( '/assets/js/request-demo.js' ), true );
 	}

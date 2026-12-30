@@ -1,5 +1,7 @@
 
 .post {
+    --post-header-columns: 1.78fr minmax(360px, 1fr);
+
     border-bottom: 1px solid var(--gray-100);
 
     .ransomware__facts {
@@ -110,7 +112,7 @@
         .section__header-container {
             display: grid;
             align-items: stretch;
-            grid-template-columns: 1.78fr minmax(360px, 1fr);
+            grid-template-columns: var(--post-header-columns);
             gap: 0;
             padding: 0;
 
@@ -378,6 +380,24 @@
             color: var(--gray-900);
         }
 
+        .single-post & {
+            & > :is(h4, h5) {
+                font-family: var(--font-family);
+                font-weight: 500;
+                color: var(--gray-900);
+            }
+
+            & > h4 {
+                font-size: 24px;
+                line-height: 32px;
+            }
+
+            & > h5 {
+                font-size: 20px;
+                line-height: 28px;
+            }
+        }
+
         & > p, & > ul, & > ol {
             font-family: var(--font-family);
             font-weight: 400;
@@ -455,6 +475,7 @@
                     font-weight: 500;
                     font-size: 12px;
                     line-height: 1.67;
+                    text-decoration: none;
                     color: var(--gray-600);
                 }
             }

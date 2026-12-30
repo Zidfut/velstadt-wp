@@ -42,6 +42,7 @@ const bundles = {
 		'blocks/report-key-findings.css',
 		'blocks/points.css',
 		'blocks/action-rows.css',
+		'blocks/heading-card.css',
 		'blocks/quote.css',
 		'blocks/note.css',
 		'blocks/metrics.css',
@@ -82,6 +83,7 @@ const bundles = {
 	'ransomware-profile.css': ['pages/ransomware-profile.css'],
 	'article.css': [
 		'pages/post.css',
+		'components/article-audio.css',
 		'sections/related-posts.css',
 	],
 	'services.css': [

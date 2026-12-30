@@ -1,0 +1,23 @@
+{
+    "key": "group_velstadt_post_audio",
+    "title": "Article Audio",
+    "fields": [
+        {
+            "key": "field_velstadt_post_audio_file",
+            "name": "post_audio_file",
+            "label": "Audio file",
+            "type": "file",
+            "instructions": "Choose an audio recording from the Media Library. MP3 is recommended. Leave empty to hide the player.",
+            "required": 0,
+            "return_format": "id",
+            "library": "all",
+            "mime_types": "mp3,m4a,ogg,wav"
+        }
+    ],
+    "location": [[{"param": "post_type", "operator": "==", "value": "post"}]],
+    "menu_order": 2,
+    "position": "side",
+    "style": "default",
+    "active": true,
+    "modified": 1798640269
+}
